@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de falsos positivos · empresa1</title>
+  <meta name="description" content="Calcula cuántos avisos de un detector son amenazas reales.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/demo.css">
+</head>
+<body data-raiz="../">
+  <header data-cabecera></header>
+
+  <main id="contenido">
+    <section class="portadilla">
+      <div class="contenedor">
+        <h1>¿Cuántos avisos son amenazas de verdad?</h1>
+        <p class="entradilla">Cuando las amenazas son raras, un modelo con mucha exactitud puede dar sobre todo falsas alarmas. Cambia los valores y míralo.</p>
+      </div>
+    </section>
+
+    <section class="contenedor dos-columnas" style="padding-bottom: var(--espacio)">
+      <form id="calculadora" class="tarjeta">
+        <div class="campo">
+          <label for="total">Alertas recibidas</label>
+          <input type="number" id="total" min="100" max="10000000" step="1" value="10000" required aria-describedby="total-error">
+          <p class="error" id="total-error" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="prevalencia">Amenazas reales: <output id="prevalencia-valor"></output></label>
+          <input type="range" id="prevalencia" min="0.1" max="20" step="0.1" value="1">
+        </div>
+        <div class="campo">
+          <label for="sensibilidad">Amenazas que detecta (sensibilidad): <output id="sensibilidad-valor"></output></label>
+          <input type="range" id="sensibilidad" min="50" max="100" step="1" value="90">
+        </div>
+        <div class="campo">
+          <label for="falsos">Alertas benignas marcadas por error: <output id="falsos-valor"></output></label>
+          <input type="range" id="falsos" min="0" max="10" step="0.1" value="1">
+        </div>
+      </form>
+
+      <div aria-live="polite">
+        <p class="precision" id="precision"></p>
+        <p id="lectura"></p>
+        <div class="tabla-ancha">
+          <table>
+            <caption>Reparto de las alertas</caption>
+            <thead><tr><th scope="col">Realidad</th><th scope="col">El modelo avisa</th><th scope="col">No avisa</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Amenaza</th><td id="vp"></td><td id="fn"></td></tr>
+              <tr><th scope="row">Benigna</th><td id="fp"></td><td id="vn"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Exactitud global: <strong id="exactitud"></strong></p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--clara">
+      <div class="contenedor">
+        <h2>Por qué ocurre</h2>
+        <p>Se llama falacia de la tasa base. Un 1 % de error sobre 9.900 alertas benignas son 99 falsas alarmas, más que las 90 amenazas que se detectan. Por eso la exactitud, sola, no sirve para elegir un detector.</p>
+        <p>Los valores iniciales son el ejemplo ilustrativo de nuestro trabajo de investigación, no una medición real. El problema está descrito en <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/arp">Arp et al. (2022), USENIX Security</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-pie></footer>
+  <noscript><p class="contenedor">Activa JavaScript para ver el menú o usa el <a href="../public/mapa.html">mapa del sitio</a>.</p></noscript>
+  <script src="../js/sitio.js"></script>
+  <script src="../js/modelo.js"></script>
+  <script src="../js/calculadora.js"></script>
+</body>
+</html>
