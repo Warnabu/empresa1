@@ -1,0 +1,12 @@
+# Revisa la web en cada subida. Si falla, GitHub muestra una cruz roja en el commit.
+name: Comprobar la web
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/comprobar.py
+      - run: node scripts/pruebas-modelo.js
