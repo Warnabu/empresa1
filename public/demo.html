@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo de triaje · empresa1</title>
+  <meta name="description" content="Prueba el triaje de alertas de empresa1 con 24 alertas simuladas.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/demo.css">
+</head>
+<body data-raiz="../">
+  <header data-cabecera></header>
+
+  <main id="contenido">
+    <section class="portadilla">
+      <div class="contenedor">
+        <h1>Eres el analista de guardia</h1>
+        <p class="entradilla">Tienes 24 alertas simuladas. Elige cuánta autonomía das al modelo, abre las que quieras y decide. Al final verás en qué acertasteis los dos.</p>
+      </div>
+    </section>
+
+    <section class="contenedor demo" style="padding-bottom: var(--espacio)">
+      <form class="demo__mandos tarjeta" id="mandos">
+        <fieldset>
+          <legend>Modo de trabajo</legend>
+          <label class="opcion"><input type="radio" name="modo" value="sombra"> Sombra</label>
+          <label class="opcion"><input type="radio" name="modo" value="asistencia" checked> Asistencia</label>
+          <label class="opcion"><input type="radio" name="modo" value="automatizacion"> Automatización limitada</label>
+          <p id="modo-ayuda" class="ayuda"></p>
+        </fieldset>
+        <div class="campo">
+          <label for="urgente">Urgente a partir de <output id="urgente-valor">60</output></label>
+          <input type="range" id="urgente" min="30" max="95" value="60">
+        </div>
+        <div class="campo">
+          <label for="benigna">Benigna hasta <output id="benigna-valor">8</output></label>
+          <input type="range" id="benigna" min="0" max="25" value="8">
+        </div>
+        <button class="boton boton--linea" type="button" id="reiniciar">Empezar de nuevo</button>
+      </form>
+
+      <div>
+        <p id="resumen" class="resumen" aria-live="polite"></p>
+        <ul class="alertas" id="alertas"></ul>
+        <button class="boton boton--luz" type="button" id="comprobar">Comprobar resultados</button>
+        <div id="resultados" class="resultados" tabindex="-1" hidden></div>
+        <h2 class="registro-titulo">Registro de decisiones</h2>
+        <ol class="registro" id="registro" aria-label="Registro de decisiones"></ol>
+      </div>
+    </section>
+
+    <section class="seccion seccion--clara">
+      <div class="contenedor">
+        <h2>Qué hay detrás de la demo</h2>
+        <p>Es una regresión logística: suma puntos por cada factor y convierte el total en una puntuación de 0 a 100. Todo se calcula en tu navegador.</p>
+        <p>Las alertas son inventadas y los pesos se han puesto a mano, sin entrenamiento. Los resultados sirven para entender el producto, no para medir su rendimiento.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-pie></footer>
+  <noscript><p class="contenedor">Activa JavaScript para ver el menú o usa el <a href="../public/mapa.html">mapa del sitio</a>.</p></noscript>
+  <script src="../js/sitio.js"></script>
+  <script src="../js/modelo.js"></script>
+  <script src="../js/demo.js"></script>
+</body>
+</html>

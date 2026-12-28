@@ -1,0 +1,46 @@
+/* Demo de triaje y calculadora */
+.demo { display: grid; grid-template-columns: 17rem 1fr; gap: 2.5rem; align-items: start; }
+.demo > * { min-width: 0; }
+.demo__mandos { position: sticky; top: 5.5rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+legend { font-weight: 700; padding: 0; margin-bottom: .4rem; }
+.opcion { display: flex; gap: .6rem; align-items: center; font-weight: 450; padding: .35rem 0; }
+.opcion input { accent-color: var(--tinta); width: 1.1rem; height: 1.1rem; margin: 0; flex: none; }
+.ayuda { font-size: .95rem; color: var(--tinta-suave); margin: .6rem 0 0; }
+.resumen { font-weight: 600; }
+
+.alertas { list-style: none; padding: 0; margin: 0 0 1.5rem; max-width: none; }
+.alerta { background: var(--superficie); border: 1px solid var(--linea); margin-bottom: -1px; }
+.alerta summary { display: grid; grid-template-columns: 3.2rem 1fr auto; gap: 1rem; align-items: center; padding: .8rem 1rem; cursor: pointer; list-style: none; }
+.alerta summary::-webkit-details-marker { display: none; }
+.alerta summary:hover { background: #fafbfc; }
+.alerta__puntos { font-weight: 750; font-size: 1.35rem; text-align: center; border-radius: var(--radio); padding: .2rem 0; background: #eceef1; color: var(--benigna); font-variant-numeric: tabular-nums; }
+.alerta--revisar .alerta__puntos { background: var(--luz); color: var(--tinta); }
+.alerta--urgente .alerta__puntos { background: var(--urgente); color: #fff; }
+.alerta__titulo { display: block; font-weight: 600; line-height: 1.35; }
+.alerta__origen { display: block; color: var(--tinta-suave); font-size: .93rem; }
+.alerta--decidida summary { opacity: .62; }
+.alerta__detalle { padding: .25rem 1rem 1.25rem; }
+.motivos { list-style: none; padding: 0; margin: .5rem 0 1.1rem; }
+.motivos li { display: grid; grid-template-columns: minmax(0, 1fr) 5rem 5.5rem; gap: .75rem; align-items: center; padding: .25rem 0; font-size: .97rem; }
+.motivos i { display: block; height: .55rem; border-radius: 99px; background: var(--benigna); }
+.motivos .sube i { background: var(--luz); }
+
+.resultados { margin-top: 1.5rem; }
+.resultados > :first-child { margin-top: 1rem; }
+.registro-titulo { margin-top: 2.5rem; font-size: 1.35rem; }
+.registro { padding-left: 1.4rem; color: var(--tinta-suave); font-size: .97rem; }
+
+/* Calculadora */
+.precision { font-size: clamp(3.5rem, 9vw, 6rem); font-weight: 800; font-stretch: 115%; line-height: 1; letter-spacing: -.03em; margin: 0 0 .15em; }
+caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+td { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 56rem) {
+  .demo { grid-template-columns: minmax(0, 1fr); }
+  .demo__mandos { position: static; }
+}
+@media (max-width: 30rem) {
+  .alerta summary { grid-template-columns: 3rem 1fr; }
+  .alerta summary .etiqueta { grid-column: 2; justify-self: start; }
+}
