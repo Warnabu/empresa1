@@ -133,7 +133,11 @@ _Pendiente (Javier, CMO): empresas elegidas, relación con el proyecto y valor q
 El CTO creó el repositorio, la navegación, los estilos base y un esqueleto de todas las páginas, para que la web funcionara desde el principio. Cada integrante sustituye después el esqueleto de sus páginas. Las normas de trabajo están en [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <!-- JUAN: inicio -->
-_Pendiente (Juan, COO): organización del equipo, proceso seguido y resultado de la revisión final._
+**Organización del equipo.** El CTO creó el repositorio, la navegación, los estilos base y un esqueleto de todas las páginas, y dejó las normas de trabajo en [CONTRIBUTING.md](CONTRIBUTING.md). Cada integrante tiene asignados sus propios archivos y una responsabilidad: Mario (CPO), producto y preguntas frecuentes; Pedro (CEO y CFO), startup, planes y modelo de negocio; Javier (CMO), blog y socios; Juan (COO), contacto, información legal y revisión final; Carlos (UX/UI), identidad visual, portada y experiencia de uso; y Daniel (CTO), arquitectura, demo, calculadora, equipo y publicación. Si alguien necesita un cambio en un archivo de otra persona, se lo pide. Así cada uno avanza sin pisar el trabajo de los demás.
+
+**Proceso seguido.** Se partió del esqueleto común, con la cabecera, el menú, el pie y los scripts ya resueltos en `js/sitio.js`. Cada integrante sustituyó el contenido de sus páginas manteniendo las rutas relativas, un solo `<h1>` por página, texto alternativo en las imágenes y las comprobaciones automáticas. Antes de empezar se actualiza la rama con `git pull --rebase`, se hace un commit por cada parte terminada con un mensaje que explica qué cambia y se sube con `git push` sin usar `--force`. En cada subida, GitHub Actions ejecuta `scripts/comprobar.py` y `scripts/pruebas-modelo.js`; si algo falla, aparece una cruz roja en la pestaña Actions.
+
+**Resultado de la revisión final.** En la revisión local de mi parte, `scripts/comprobar.py` revisa las 20 páginas con 0 errores y las páginas de contacto, información legal y perfil están terminadas y probadas en escritorio y móvil. La revisión final de la web publicada (enlaces, imágenes, móvil y formulario de todas las secciones) se hará cuando el resto del equipo termine sus páginas y el CTO active GitHub Pages; los únicos avisos que quedan hoy son contenido en preparación de otros integrantes.
 <!-- JUAN: fin -->
 
 <!-- CARLOS: inicio -->
