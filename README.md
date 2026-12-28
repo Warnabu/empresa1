@@ -98,6 +98,8 @@ La tipografía es Archivo, con licencia SIL OFL, incluida en `fonts/`.
 <!-- APRENDIZAJES: cada integrante añade una línea con su nombre y lo que ha aprendido -->
 _Pendiente: una línea por integrante._
 
+**Juan Rodrigo Rivero Arroyo:** aprendí a validar un formulario en el navegador, a mostrar errores accesibles junto a cada campo y a usar `textContent` en lugar de `innerHTML` para evitar XSS.
+
 ## 5. Decisiones técnicas
 
 - **Cabecera y pie en un solo archivo.** `js/sitio.js` los genera en todas las páginas, así un cambio en el menú se hace una vez. A cambio, el menú necesita JavaScript; sin él se ofrece un enlace al mapa del sitio.
@@ -145,6 +147,7 @@ _Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de
 | GitHub Pages muestra `404.html` desde cualquier nivel de carpetas y las rutas relativas dejan de funcionar | Es la única página con rutas absolutas (`/empresa1/...`) |
 | La demo no carga las alertas si se abre el archivo con doble clic, porque el navegador bloquea `fetch` en `file://` | Se muestra un mensaje y se usa un servidor local para probar |
 | Con los umbrales iniciales, el modelo da por benigna una amenaza real: una regla de reenvío de correo | Se deja así y se explica en los resultados, porque muestra por qué hace falta supervisión humana |
+| En el formulario de contacto, el botón «Limpiar» no vaciaba los campos porque el evento `reset` volvía a llamar a `formulario.reset()` después de `preventDefault()` | Se dejó que el navegador hiciera el reset nativo y el script solo limpia los errores y la confirmación |
 
 _Cada integrante añade aquí los problemas que encuentre._
 
@@ -157,6 +160,8 @@ _Pendiente: valoración del producto, la colaboración, las decisiones técnicas
 El enunciado permite usar IA como apoyo. La arquitectura, el código y los textos de la parte del CTO se han elaborado con Claude (Anthropic), por encargo de Daniel García-Monedero. Los commits realizados así figuran con autoría de Daniel y con Claude como `committer`.
 
 _Cada integrante añade qué herramienta ha usado y para qué._
+
+**Juan Rodrigo Rivero Arroyo:** para mi parte usé DeepSeek como apoyo para redactar y revisar el código y los textos del formulario, la página legal y mi perfil. Comprobé el resultado en el navegador y en móvil antes de subirlo.
 
 ## Probar la web en local
 
