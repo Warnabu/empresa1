@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipo · empresa1</title>
+  <meta name="description" content="Organigrama de empresa1 y acceso al perfil de cada integrante.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/equipo.css">
+</head>
+<body data-raiz="../">
+  <header data-cabecera></header>
+
+  <main id="contenido">
+    <section class="portadilla">
+      <div class="contenedor">
+        <h1>El equipo</h1>
+        <p class="entradilla">Seis personas y siete roles. Pulsa en cada una para ver su perfil.</p>
+      </div>
+    </section>
+
+    <section class="contenedor" style="padding-bottom: var(--espacio)" aria-label="Organigrama">
+      <ul class="organigrama">
+        <li>
+          <a class="persona persona--direccion" href="pedro.html">
+            <span class="persona__foto" aria-hidden="true">PN</span>
+            <span><strong>Pedro Núñez Mondelo</strong><span class="persona__rol">CEO y CFO</span><span class="persona__tarea">Estrategia y finanzas</span></span>
+          </a>
+          <ul>
+            <li><a class="persona " href="daniel.html">
+            <span class="persona__foto" aria-hidden="true">DG</span>
+            <span><strong>Daniel García-Monedero</strong><span class="persona__rol">CTO</span><span class="persona__tarea">Arquitectura y calidad técnica</span></span>
+          </a>
+              <ul>
+                <li><a class="persona " href="carlos.html">
+            <span class="persona__foto" aria-hidden="true">CL</span>
+            <span><strong>Carlos Luis Lagartera Labrador</strong><span class="persona__rol">UX/UI Lead</span><span class="persona__tarea">Identidad visual y experiencia de uso</span></span>
+          </a></li>
+              </ul>
+            </li>
+            <li><a class="persona " href="mario.html">
+            <span class="persona__foto" aria-hidden="true">MP</span>
+            <span><strong>Mario Pedrosa Parra</strong><span class="persona__rol">CPO</span><span class="persona__tarea">Producto y necesidades de los usuarios</span></span>
+          </a></li>
+            <li><a class="persona " href="javier.html">
+            <span class="persona__foto" aria-hidden="true">JM</span>
+            <span><strong>Javier Mesones Martín</strong><span class="persona__rol">CMO</span><span class="persona__tarea">Marca, contenidos y ecosistema</span></span>
+          </a></li>
+            <li><a class="persona " href="juan.html">
+            <span class="persona__foto" aria-hidden="true">JR</span>
+            <span><strong>Juan Rodrigo Rivero Arroyo</strong><span class="persona__rol">COO</span><span class="persona__tarea">Procesos, privacidad y calidad</span></span>
+          </a></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer data-pie></footer>
+  <noscript><p class="contenedor">Activa JavaScript para ver el menú o usa el <a href="../public/mapa.html">mapa del sitio</a>.</p></noscript>
+  <script src="../js/sitio.js"></script>
+</body>
+</html>
