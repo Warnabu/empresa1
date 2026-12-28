@@ -1,0 +1,16 @@
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Temporales y configuración local
+*.log
+*.tmp
+.env
+__pycache__/
+node_modules/
+
+# Archivos de entrega: se generan al final y no forman parte de la web
+*.zip
