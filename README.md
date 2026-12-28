@@ -1,0 +1,169 @@
+# empresa1
+
+Copiloto de triaje: ordena las alertas de seguridad por prioridad, explica cada puntuación y deja la decisión en manos del analista.
+
+- **Web publicada:** https://warnabu.github.io/empresa1/
+- **Repositorio:** https://github.com/Warnabu/empresa1
+
+> empresa1 es una startup ficticia creada para la Práctica 2 de Introducción a la Ingeniería Informática (Universidad Francisco de Vitoria, curso 2026-2027). El nombre es provisional.
+
+Este archivo es el **Documento de Diseño Detallado (DDD)** del proyecto.
+
+## Índice
+
+1. [Diseño del producto](#1-diseño-del-producto)
+2. [Criterios de asignación de roles](#2-criterios-de-asignación-de-roles)
+3. [Mapa de navegación](#3-mapa-de-navegación)
+4. [Tecnologías utilizadas](#4-tecnologías-utilizadas)
+5. [Decisiones técnicas](#5-decisiones-técnicas)
+6. [Selección de socios](#6-selección-de-socios)
+7. [Descripción del trabajo realizado](#7-descripción-del-trabajo-realizado)
+8. [Problemas encontrados](#8-problemas-encontrados)
+9. [Conclusiones](#9-conclusiones)
+10. [Uso de inteligencia artificial](#10-uso-de-inteligencia-artificial)
+
+## 1. Diseño del producto
+
+La Práctica 1 estudió el aprendizaje automático en ciberseguridad y llegó a una conclusión: su valor está en tareas acotadas y supervisadas, como un copiloto y no como un piloto automático. empresa1 convierte esa idea en un producto.
+
+- **Problema:** los equipos de seguridad reciben más alertas de las que pueden revisar. Aparece la fatiga de alertas y las importantes se pierden entre falsos positivos.
+- **Usuarios:** pymes y proveedores de seguridad gestionada con pocos analistas.
+- **Propuesta de valor:** cada alerta recibe una puntuación y una explicación. El equipo empieza por lo importante y queda registrado quién decidió qué.
+- **Autonomía gradual:** sombra (predice sin actuar), asistencia (sugiere) y automatización limitada (cierra alertas benignas con reglas).
+
+<!-- MARIO: inicio -->
+_Pendiente (Mario, CPO): necesidades de los usuarios, casos de uso y prioridades del producto._
+<!-- MARIO: fin -->
+
+<!-- PEDRO: inicio -->
+_Pendiente (Pedro, CEO y CFO): modelo de negocio y justificación de los precios._
+<!-- PEDRO: fin -->
+
+## 2. Criterios de asignación de roles
+
+Son seis personas para siete roles, así que una asume dos.
+
+| Integrante | Rol | Motivo | Responsabilidad en la web |
+|---|---|---|---|
+| Pedro Núñez Mondelo | CEO y CFO | Es quien tiene más experiencia laboral | La startup, planes y modelo de negocio |
+| Daniel García-Monedero | CTO | Formación en sistemas, redes y ciberseguridad | Arquitectura, repositorio, demo, calculadora, equipo y publicación |
+| Mario Pedrosa Parra | CPO | Empieza la carrera: un área bien delimitada para aprender HTML | Producto y preguntas frecuentes |
+| Javier Mesones Martín | CMO | Empieza la carrera: contenido y comunicación con HTML sencillo | Blog y socios |
+| Juan Rodrigo Rivero Arroyo | COO | Formación en sistemas, redes y ciberseguridad | Contacto, información legal y revisión final |
+| Carlos Luis Lagartera Labrador | UX/UI Lead | Formación en desarrollo de aplicaciones multiplataforma | Identidad visual, portada y experiencia de uso |
+
+## 3. Mapa de navegación
+
+```mermaid
+flowchart TD
+  I["index.html<br>Portada"] --> P["producto.html"]
+  I --> D["demo.html"]
+  I --> PL["planes.html"]
+  I --> S["startup.html"]
+  I --> E["equipo.html"]
+  I --> B["blog.html"]
+  I --> SO["socios.html"]
+  I --> C["contacto.html"]
+  I --> CA["calculadora.html"]
+  I --> F["faq.html"]
+  I --> L["legal.html"]
+  I --> M["mapa.html"]
+  E --> E1["pedro.html"]
+  E --> E2["daniel.html"]
+  E --> E3["mario.html"]
+  E --> E4["javier.html"]
+  E --> E5["juan.html"]
+  E --> E6["carlos.html"]
+```
+
+El menú enlaza las ocho páginas principales y el pie, las otras cuatro. Las páginas personales se abren desde el organigrama. La web incluye también un [mapa del sitio](https://warnabu.github.io/empresa1/public/mapa.html).
+
+## 4. Tecnologías utilizadas
+
+| Tecnología | Papel en el proyecto |
+|---|---|
+| HTML | Contenido y estructura de cada página, con etiquetas semánticas |
+| CSS | Una hoja global con variables de color y componentes, y hojas específicas para portada, demo y equipo |
+| JavaScript | Cabecera y pie comunes, menú del móvil, demo de triaje y calculadora. Sin librerías |
+| JSON | Alertas simuladas de la demo (`data/alertas.json`) |
+| Git y GitHub | Historial de cambios y trabajo en equipo |
+| GitHub Pages | Publicación de la web |
+| GitHub Actions | Comprobación automática en cada subida |
+| Python y Node.js | Solo para las comprobaciones. La web no los necesita |
+
+La tipografía es Archivo, con licencia SIL OFL, incluida en `fonts/`.
+
+**Aprendizajes**
+
+<!-- APRENDIZAJES: cada integrante añade una línea con su nombre y lo que ha aprendido -->
+_Pendiente: una línea por integrante._
+
+## 5. Decisiones técnicas
+
+- **Cabecera y pie en un solo archivo.** `js/sitio.js` los genera en todas las páginas, así un cambio en el menú se hace una vez. A cambio, el menú necesita JavaScript; sin él se ofrece un enlace al mapa del sitio.
+- **Rutas relativas.** La web se publica en una subcarpeta (`/empresa1/`), por lo que una ruta como `/css/global.css` fallaría. Cada página indica en `data-raiz` cómo llegar a la raíz.
+- **Tipografía propia.** Se sirve desde el repositorio y así no se envían datos de los visitantes a terceros.
+- **Modelo explicable.** La demo usa una regresión logística porque se puede mostrar cuánto aporta cada factor. Los pesos se han puesto a mano: no es un modelo entrenado y sus resultados no miden el rendimiento de un producto real.
+- **Un responsable por archivo.** Reduce los conflictos de Git en un equipo con niveles distintos.
+
+### Estructura
+
+```text
+index.html      Portada
+404.html        Página de error
+public/         Resto de páginas
+css/            global.css y hojas específicas
+js/             Navegación, demo, modelo, calculadora
+images/         Imágenes; las fotos del equipo, en images/equipo/
+data/           Alertas simuladas en JSON
+fonts/          Tipografía y su licencia
+scripts/        Comprobaciones
+```
+
+## 6. Selección de socios
+
+<!-- JAVIER: inicio -->
+_Pendiente (Javier, CMO): empresas elegidas, relación con el proyecto y valor que aportan._
+<!-- JAVIER: fin -->
+
+## 7. Descripción del trabajo realizado
+
+El CTO creó el repositorio, la navegación, los estilos base y un esqueleto de todas las páginas, para que la web funcionara desde el principio. Cada integrante sustituye después el esqueleto de sus páginas. Las normas de trabajo están en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- JUAN: inicio -->
+_Pendiente (Juan, COO): organización del equipo, proceso seguido y resultado de la revisión final._
+<!-- JUAN: fin -->
+
+<!-- CARLOS: inicio -->
+_Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de uso._
+<!-- CARLOS: fin -->
+
+## 8. Problemas encontrados
+
+| Problema | Solución |
+|---|---|
+| GitHub Pages muestra `404.html` desde cualquier nivel de carpetas y las rutas relativas dejan de funcionar | Es la única página con rutas absolutas (`/empresa1/...`) |
+| La demo no carga las alertas si se abre el archivo con doble clic, porque el navegador bloquea `fetch` en `file://` | Se muestra un mensaje y se usa un servidor local para probar |
+| Con los umbrales iniciales, el modelo da por benigna una amenaza real: una regla de reenvío de correo | Se deja así y se explica en los resultados, porque muestra por qué hace falta supervisión humana |
+
+_Cada integrante añade aquí los problemas que encuentre._
+
+## 9. Conclusiones
+
+_Pendiente: valoración del producto, la colaboración, las decisiones técnicas y lo aprendido. La escribe todo el equipo al terminar._
+
+## 10. Uso de inteligencia artificial
+
+El enunciado permite usar IA como apoyo. La arquitectura, el código y los textos de la parte del CTO se han elaborado con Claude (Anthropic), por encargo de Daniel García-Monedero. Los commits realizados así figuran con autoría de Daniel y con Claude como `committer`.
+
+_Cada integrante añade qué herramienta ha usado y para qué._
+
+## Probar la web en local
+
+```bash
+python3 -m http.server 8000
+# Abre http://localhost:8000
+
+python3 scripts/comprobar.py
+node scripts/pruebas-modelo.js
+```
