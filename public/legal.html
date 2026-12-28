@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Información legal · empresa1</title>
-  <meta name="description" content="Aviso legal, privacidad y condiciones de uso de empresa1.">
+  <meta name="description" content="Aviso legal, privacidad y condiciones de uso de empresa1, un proyecto académico ficticio.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/contacto.css">
 </head>
 <body data-raiz="../">
   <header data-cabecera></header>
@@ -19,16 +20,59 @@
       </div>
     </section>
 
-    <!-- PENDIENTE: Juan Rodrigo Rivero Arroyo (COO) sustituye esta sección por el contenido definitivo -->
-    <section class="contenedor" style="padding-bottom: var(--espacio)">
-      <div class="aviso">
-        <h2>Página en preparación</h2>
-        <p>Responsable: Juan Rodrigo Rivero Arroyo, COO. Aquí encontrarás:</p>
-        <ul>
-          <li>Aviso legal</li>
-          <li>Política de privacidad</li>
-          <li>Condiciones de uso</li>
-        </ul>
+    <section class="seccion seccion--clara">
+      <div class="contenedor legal">
+        <nav class="legal__indice tarjeta" aria-labelledby="indice-legal">
+          <h2 id="indice-legal">En esta página</h2>
+          <ol>
+            <li><a href="#aviso-legal">Aviso legal</a></li>
+            <li><a href="#privacidad">Política de privacidad</a></li>
+            <li><a href="#condiciones">Condiciones de uso</a></li>
+          </ol>
+        </nav>
+
+        <div class="legal__contenido">
+          <div class="aviso">
+            <p><strong>empresa1 es un proyecto académico ficticio.</strong> No es una empresa real, no vende productos ni presta servicios. Esta web se ha creado para la Práctica 2 de Introducción a la Ingeniería Informática de la Universidad Francisco de Vitoria (curso 2026-2027).</p>
+          </div>
+
+          <section id="aviso-legal">
+            <h2>Aviso legal</h2>
+            <p><strong>Titular.</strong> «empresa1» es el nombre provisional de una startup ficticia creada por un equipo de estudiantes. No existe una sociedad constituida, por lo que no hay CIF, domicilio social, teléfono de atención ni inscripción en ningún registro.</p>
+            <p><strong>Finalidad.</strong> El sitio tiene una finalidad exclusivamente académica y divulgativa. Presenta un producto imaginario y contenidos elaborados como ejercicio de clase.</p>
+            <p><strong>Carácter de la información.</strong> Nada de lo publicado constituye una oferta comercial, una relación contractual ni asesoramiento profesional. Los datos de ejemplo, precios, planes o resultados ilustrativos no deben tomarse como información real de mercado.</p>
+          </section>
+
+          <section id="privacidad">
+            <h2>Política de privacidad</h2>
+            <p><strong>Responsable.</strong> No existe una empresa ni un responsable del tratamiento constituido. El proyecto no recoge datos personales mediante formularios ni mantiene una base de datos de visitantes.</p>
+
+            <h3>Formulario de contacto</h3>
+            <p>El formulario de contacto es una simulación. No envía ni guarda datos: cuando se pulsa el botón, el navegador solo comprueba lo escrito y muestra un resumen en la propia página. La información no se transmite a ningún servidor del proyecto, no se guarda en el navegador y no se envía por correo. Al recargar o cerrar la página, desaparece.</p>
+
+            <h3>Alojamiento</h3>
+            <p>La web se publica con GitHub Pages, un servicio de GitHub, Inc. y GitHub B.V. Como proveedor de alojamiento, GitHub puede registrar datos técnicos de las visitas, como la dirección IP, el tipo de navegador, la fecha y hora de la petición o la página solicitada, conforme a su propia política. El equipo del proyecto no accede a esos registros ni los utiliza para identificar a los visitantes. Puedes consultar la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Declaración de privacidad de GitHub</a> (se abre en una pestaña nueva).</p>
+
+            <h3>Cookies y almacenamiento</h3>
+            <p>La web no usa cookies. Tampoco incluye herramientas de analítica, publicidad o seguimiento, ni guarda información en el almacenamiento local del navegador. La tipografía, los estilos, las imágenes y los scripts se cargan desde este mismo repositorio. GitHub, como proveedor de alojamiento, aplica su propia política de cookies.</p>
+
+            <h3>Enlaces externos</h3>
+            <p>Si se pulsa un enlace a otro sitio, desde ese momento se aplican las políticas de privacidad del sitio de destino. El proyecto no controla esos servicios ni recibe información sobre lo que se haga en ellos.</p>
+
+            <h3>Derechos</h3>
+            <p>Como el proyecto no trata datos personales de los visitantes, no hay información que podamos facilitar, corregir o suprimir. Para ejercer derechos frente a GitHub como alojamiento, hay que dirigirse a GitHub según su declaración de privacidad. Las dudas académicas sobre el sitio se atienden por los cauces habituales de la Universidad Francisco de Vitoria.</p>
+          </section>
+
+          <section id="condiciones">
+            <h2>Condiciones de uso</h2>
+            <p><strong>Uso del sitio.</strong> Al navegar por esta web aceptas estas condiciones. El sitio se ofrece tal cual, con fines académicos, sin garantía de disponibilidad continua ni de ausencia de errores.</p>
+            <p><strong>Contenidos y demo.</strong> Los textos, alertas, puntuaciones, planes, clientes y resultados que aparecen son ejemplos ficticios o ilustrativos, salvo las fuentes externas que se citen. La demo usa un modelo con pesos puestos a mano: sirve para explicar el producto, no para medir el rendimiento de un sistema real. Las cifras de estudios externos pertenecen a sus autores y no son resultados de empresa1.</p>
+            <p><strong>Propiedad intelectual.</strong> El código del repositorio se distribuye bajo licencia MIT, incluida en el archivo <code>LICENSE</code>. La tipografía Archivo se usa bajo licencia SIL OFL. Las fotografías del equipo pertenecen a sus protagonistas y las marcas o nombres de terceros pertenecen a sus titulares.</p>
+            <p><strong>Enlaces.</strong> Los enlaces externos se ofrecen como referencia. No somos responsables de su contenido, de su disponibilidad ni de sus condiciones de uso.</p>
+            <p><strong>Cambios.</strong> El equipo puede modificar los contenidos y estas condiciones durante el desarrollo del proyecto. La versión vigente es la que está publicada en esta página.</p>
+            <p><strong>Legislación aplicable.</strong> Estas condiciones se interpretan conforme a la legislación española.</p>
+          </section>
+        </div>
       </div>
     </section>
   </main>
