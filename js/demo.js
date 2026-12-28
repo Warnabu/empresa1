@@ -113,7 +113,7 @@
     $("resultados").innerHTML = `
       <div class="tarjeta">
         <h2>Resultados</h2>
-        <p><strong>Entre los dos:</strong> de ${reales.length} amenazas reales, ${escaladas.length} escaladas, ${cerradas.length} cerradas por error y ${reales.length - escaladas.length - cerradas.length} sin decidir. Benignas escaladas: ${falsas.length}.</p>
+        <p><strong>Entre los dos:</strong> ${reales.length} amenazas reales. En total, escaladas: ${escaladas.length}; cerradas por error: ${cerradas.length}; sin decidir: ${reales.length - escaladas.length - cerradas.length}. Benignas escaladas: ${falsas.length}.</p>
         ${cerradas.length ? `<p class="error">Se ha escapado: ${cerradas.map((a) => `${a.titulo} (${a.id}, cerrada por ${decisiones[a.id].quien === "Modelo" ? "el modelo" : "ti"})`).join("; ")}.</p>` : ""}
         <p><strong>El modelo solo:</strong> señala ${m.vp + m.fp} alertas. Precisión: ${pct(precision)}. Sensibilidad: ${pct(sensibilidad)}.</p>
         <p>Mueve los umbrales y vuelve a comprobar. Si buscas menos trabajo, aumenta el riesgo de que se escape algo.</p>
