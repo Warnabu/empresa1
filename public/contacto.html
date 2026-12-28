@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contacto · empresa1</title>
-  <meta name="description" content="Pide información o una demostración de empresa1.">
+  <meta name="description" content="Formulario de contacto de empresa1: una simulación que valida los datos en el navegador sin enviarlos.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/contacto.css">
 </head>
 <body data-raiz="../">
   <header data-cabecera></header>
@@ -19,15 +20,106 @@
       </div>
     </section>
 
-    <!-- PENDIENTE: Juan Rodrigo Rivero Arroyo (COO) sustituye esta sección por el contenido definitivo -->
-    <section class="contenedor" style="padding-bottom: var(--espacio)">
-      <div class="aviso">
-        <h2>Página en preparación</h2>
-        <p>Responsable: Juan Rodrigo Rivero Arroyo, COO. Aquí encontrarás:</p>
-        <ul>
-          <li>Formulario con validación</li>
-          <li>Qué pasa después de enviarlo</li>
-        </ul>
+    <section class="seccion seccion--clara">
+      <div class="contenedor">
+        <div class="aviso contacto__aviso">
+          <p><strong>Formulario de demostración.</strong> Este proyecto es académico y ficticio: el formulario no envía ni guarda datos. Al enviarlo solo verás un resumen en esta página.</p>
+        </div>
+
+        <div class="contacto">
+          <div class="contacto__formulario">
+            <h2>Cuéntanos qué necesitas</h2>
+            <p>Los campos marcados con <span class="contacto__obligatorio" aria-hidden="true">*</span> son obligatorios.</p>
+
+            <form id="formulario-contacto" novalidate>
+              <div class="campo">
+                <label for="nombre">Nombre <span class="contacto__obligatorio" aria-hidden="true">*</span></label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="nombre-error">
+                <p class="error" id="nombre-error" role="alert"></p>
+              </div>
+
+              <div class="campo">
+                <label for="correo">Correo electrónico <span class="contacto__obligatorio" aria-hidden="true">*</span></label>
+                <input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" required aria-describedby="correo-error">
+                <p class="error" id="correo-error" role="alert"></p>
+              </div>
+
+              <div class="campo">
+                <label for="empresa">Empresa (opcional)</label>
+                <input id="empresa" name="empresa" type="text" autocomplete="organization" maxlength="80" aria-describedby="empresa-error">
+                <p class="error" id="empresa-error" role="alert"></p>
+              </div>
+
+              <div class="campo">
+                <label for="motivo">Motivo <span class="contacto__obligatorio" aria-hidden="true">*</span></label>
+                <select id="motivo" name="motivo" required aria-describedby="motivo-error">
+                  <option value="">Selecciona una opción</option>
+                  <option value="informacion">Información</option>
+                  <option value="demostracion">Demostración</option>
+                  <option value="colaboracion">Colaboración</option>
+                </select>
+                <p class="error" id="motivo-error" role="alert"></p>
+              </div>
+
+              <div class="campo">
+                <label for="mensaje">Mensaje <span class="contacto__obligatorio" aria-hidden="true">*</span></label>
+                <textarea id="mensaje" name="mensaje" rows="6" maxlength="1000" required aria-describedby="mensaje-ayuda mensaje-error"></textarea>
+                <p class="contacto__ayuda" id="mensaje-ayuda">Máximo 1000 caracteres.</p>
+                <p class="error" id="mensaje-error" role="alert"></p>
+              </div>
+
+              <div class="campo contacto__privacidad">
+                <label class="contacto__check" for="privacidad">
+                  <input id="privacidad" name="privacidad" type="checkbox" required aria-describedby="privacidad-ayuda privacidad-error">
+                  <span>He leído y acepto la política de privacidad. <span class="contacto__obligatorio" aria-hidden="true">*</span></span>
+                </label>
+                <p class="contacto__ayuda" id="privacidad-ayuda">Puedes leerla en <a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a> (se abre en una pestaña nueva).</p>
+                <p class="error" id="privacidad-error" role="alert"></p>
+              </div>
+
+              <div class="botones">
+                <button class="boton" id="enviar-contacto" type="submit" disabled>Enviar solicitud</button>
+                <button class="boton boton--linea" type="reset">Limpiar</button>
+              </div>
+              <noscript><p class="aviso contacto__sin-js">El formulario necesita JavaScript para validarse y mostrar la simulación. No se envía nada.</p></noscript>
+            </form>
+
+            <div class="contacto__resultado" id="confirmacion" role="status" aria-live="polite" tabindex="-1" hidden>
+              <h2>Simulación completada</h2>
+              <p><strong>No se ha enviado ni guardado nada.</strong> Los datos solo se muestran aquí, en tu navegador, y desaparecen al recargar o cerrar la página.</p>
+              <h3>Datos que habrías enviado</h3>
+              <dl class="contacto__resumen">
+                <dt>Nombre</dt>
+                <dd id="resumen-nombre"></dd>
+                <dt>Correo</dt>
+                <dd id="resumen-correo"></dd>
+                <dt>Empresa</dt>
+                <dd id="resumen-empresa"></dd>
+                <dt>Motivo</dt>
+                <dd id="resumen-motivo"></dd>
+                <dt>Mensaje</dt>
+                <dd id="resumen-mensaje"></dd>
+              </dl>
+            </div>
+          </div>
+
+          <aside class="contacto__lateral" aria-label="Información sobre el formulario">
+            <div class="aviso">
+              <h2>Qué pasa después de enviarlo</h2>
+              <p>Nada sale de tu navegador. No hay un servidor que reciba los datos, no se guardan y no se comparten con nadie.</p>
+              <p>Si los campos son correctos, la página muestra un resumen de lo que habrías escrito. Si falta algo, señala cada error junto a su campo y lleva el foco al primero.</p>
+            </div>
+
+            <div class="tarjeta">
+              <h2>Qué motivo elegir</h2>
+              <ul class="contacto__motivos">
+                <li><strong>Información:</strong> dudas sobre el producto o los planes.</li>
+                <li><strong>Demostración:</strong> quieres conocer cómo funcionaría el copiloto con tus alertas.</li>
+                <li><strong>Colaboración:</strong> propones una idea o un proyecto conjunto.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -35,5 +127,6 @@
   <footer data-pie></footer>
   <noscript><p class="contenedor">Activa JavaScript para ver el menú o usa el <a href="../public/mapa.html">mapa del sitio</a>.</p></noscript>
   <script src="../js/sitio.js"></script>
+  <script src="../js/contacto.js"></script>
 </body>
 </html>
