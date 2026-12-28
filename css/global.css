@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Hoja de estilos global: la cargan TODAS las páginas.
+   Regla de diseño: el amarillo significa "mira esto". Se usa poco y siempre
+   para lo que merece atención, igual que hace el producto con las alertas.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* --- Variables: cambia aquí los colores y afectará a toda la web --- */
+:root {
+  --fondo: #f4f5f7;
+  --superficie: #ffffff;
+  --tinta: #17181c;
+  --tinta-suave: #565963;
+  --linea: #d5d8de;
+  --luz: #ffc53d;
+  --luz-suave: #fff1cc;
+  --urgente: #b3261e;
+  --urgente-suave: #fbe6e4;
+  --benigna: #6c707a;
+  --ok: #1c6b41;
+
+  --ancho: 72rem;
+  --radio: 6px;
+  --espacio: clamp(3rem, 7vw, 6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 "Archivo", system-ui, sans-serif;
+}
+
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.12; margin: 0 0 .6em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 750; font-stretch: 112%; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; font-stretch: 108%; letter-spacing: -.01em; }
+h3 { font-size: 1.2rem; font-weight: 650; }
+p, ul, ol { margin: 0 0 1.1em; max-width: 68ch; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--luz); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--luz); }
+
+/* --- Estructura --- */
+.contenedor { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
+.seccion { padding-block: var(--espacio); }
+.seccion--clara { background: var(--superficie); }
+.seccion--oscura { background: var(--tinta); color: #fff; }
+.portadilla { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem); }
+.entradilla { font-size: 1.25rem; line-height: 1.5; color: var(--tinta-suave); max-width: 58ch; }
+.rejilla { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.dos-columnas { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
+
+/* --- Cabecera y pie (los genera js/sitio.js) --- */
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--luz); padding: .6rem 1rem; }
+
+.cabecera { background: var(--superficie); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 10; }
+.cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.marca { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; font-stretch: 115%; font-size: 1.2rem; text-decoration: none; }
+.marca::before { content: ""; width: .8rem; height: .8rem; border-radius: 50%; background: var(--luz); box-shadow: 0 0 0 4px var(--luz-suave); }
+.menu { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; max-width: none; }
+.menu a { display: block; padding: .5rem .7rem; text-decoration: none; border-radius: var(--radio); font-size: .98rem; }
+.menu a:hover { background: var(--fondo); }
+.menu a[aria-current="page"] { background: var(--luz); font-weight: 650; }
+.menu-boton { display: none; }
+
+@media (max-width: 56rem) {
+  .menu-boton { display: block; font: inherit; font-weight: 600; background: none; border: 1px solid var(--tinta); border-radius: var(--radio); padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer; }
+  .menu { display: none; position: absolute; inset: 100% 0 auto; background: var(--superficie); flex-direction: column; padding: .75rem 1.25rem 1.25rem; border-bottom: 1px solid var(--linea); }
+  .menu.abierto { display: flex; }
+  .menu a { padding: .8rem .7rem; }
+}
+
+.pie { background: var(--tinta); color: #d9dbe0; padding-block: 3rem 2rem; font-size: .97rem; }
+.pie .marca { color: #fff; }
+.pie .marca::before { box-shadow: none; }
+.pie ul { list-style: none; padding: 0; margin: 0; }
+.pie li a { display: inline-block; padding: .3rem 0; }
+.pie__legal { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #3b3d45; max-width: none; }
+
+/* --- Componentes reutilizables --- */
+.boton { display: inline-block; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; padding: .8rem 1.4rem; border-radius: var(--radio); border: 2px solid var(--tinta); background: var(--tinta); color: #fff; }
+.boton:hover { background: #33353d; }
+.boton--luz { background: var(--luz); color: var(--tinta); border-color: var(--luz); }
+.boton--luz:hover { background: #ffd366; }
+.boton--linea { background: transparent; color: inherit; border-color: currentColor; }
+.boton--linea:hover { background: rgb(127 127 127 / .15); }
+.botones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.tarjeta { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.5rem; }
+.tarjeta > :last-child { margin-bottom: 0; }
+.etiqueta { display: inline-block; font-size: .87rem; font-weight: 650; padding: .15rem .6rem; border-radius: 99px; background: #e6e8ec; }
+.etiqueta--luz { background: var(--luz); }
+.etiqueta--urgente { background: var(--urgente); color: #fff; }
+
+.aviso { border: 1px solid #e0b448; background: var(--luz-suave); color: var(--tinta); border-radius: var(--radio); padding: 1.1rem 1.3rem; max-width: 68ch; }
+.aviso > :last-child { margin-bottom: 0; }
+
+.tabla-ancha { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+
+/* --- Formularios --- */
+label { font-weight: 600; }
+input, select, textarea { font: inherit; color: inherit; }
+input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea { width: 100%; padding: .7rem .8rem; border: 1px solid #8b8f99; border-radius: var(--radio); background: #fff; }
+input[type="range"] { width: 100%; accent-color: var(--tinta); }
+.campo { margin-bottom: 1.25rem; }
+.error { color: var(--urgente); font-size: .95rem; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
