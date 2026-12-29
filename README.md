@@ -40,7 +40,40 @@ La Práctica 1 estudió el aprendizaje automático en ciberseguridad y llegó a 
 <!-- MARIO: fin -->
 
 <!-- PEDRO: inicio -->
-_Pendiente (Pedro, CEO y CFO): modelo de negocio y justificación de los precios._
+### Modelo de negocio
+
+Mariotech plantea un modelo de suscripción mensual dirigido a pequeñas y medianas empresas y proveedores de servicios de seguridad. El precio depende del nivel de autonomía y asistencia que necesita cada cliente.
+
+| Plan | Precio mensual | Características |
+|---|---:|---|
+| Sombra | 39 € | Predice y puntúa alertas sin intervenir. |
+| Asistencia | 89 € | Ordena las alertas y recomienda prioridades al analista. |
+| Automatización limitada | 179 € | Cierra alertas benignas que cumplen reglas previamente establecidas. |
+
+Los precios son hipótesis creadas para el proyecto académico, no tarifas comerciales reales.
+
+### Justificación económica
+
+Para estudiar la viabilidad se ha planteado un escenario hipotético de 50 clientes, distribuidos de la siguiente manera:
+
+- 40 % en Sombra.
+- 40 % en Asistencia.
+- 20 % en Automatización limitada.
+
+Con esta distribución, el ingreso medio mensual por cliente sería de 87 €.
+
+**Estimación de costes mensuales:**
+
+| Concepto | Coste |
+|---|---:|
+| Seis integrantes: 500 € brutos por persona | 3.000 € |
+| Estimación adicional del 30 % de costes empresariales | 900 € |
+| Infraestructura y servicios | 120 € |
+| Coste variable: 5 € por cliente | 5 € por cliente |
+
+Con 50 clientes, los ingresos serían de 4.350 € mensuales. Los costes totales estimados serían de 4.270 €, por lo que el resultado sería un excedente de 80 €.
+
+El punto de equilibrio se situaría aproximadamente en 50 clientes. Se trata de una estimación simplificada para el ejercicio académico: no incluye impuestos, inversión inicial ni otros gastos que podrían aparecer en una empresa real.
 <!-- PEDRO: fin -->
 
 ## 2. Criterios de asignación de roles
@@ -108,6 +141,8 @@ _Pendiente: una línea por integrante._
 
 **Mario Pedrosa Parra:** aprendí a organizar una página HTML con secciones, títulos y listas, y a crear preguntas desplegables con `details` y `summary` sin JavaScript.
 
+**Pedro Núñez Mondelo:** He aprendido cómo aplicar el aprendizaje automático al ámbito de la ciberseguridad y cómo utilizarlo para ayudar a priorizar alertas, manteniendo siempre la supervisión humana.
+
 ## 5. Decisiones técnicas
 
 - **Cabecera y pie en un solo archivo.** `js/sitio.js` los genera en todas las páginas, así un cambio en el menú se hace una vez. A cambio, el menú necesita JavaScript; sin él se ofrece un enlace al mapa del sitio.
@@ -161,7 +196,7 @@ _Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de
 | Con los umbrales iniciales, el modelo da por benigna una amenaza real: una regla de reenvío de correo | Se deja así y se explica en los resultados, porque muestra por qué hace falta supervisión humana |
 | Al cambiar el nombre provisional, la dirección de GitHub Pages cambió de `/empresa1/` a `/mariotech/` y la antigua dejó de servir | Se actualizaron las rutas absolutas de `404.html` y de `scripts/comprobar.py`, y se publicó de nuevo |
 | En el formulario de contacto, el botón «Limpiar» no vaciaba los campos porque el evento `reset` volvía a llamar a `formulario.reset()` después de `preventDefault()` | Se dejó que el navegador hiciera el reset nativo y el script solo limpia los errores y la confirmación |
-| La foto para la página personal de Mario no era cuadrada (1080 × 1440 px) y pesaba 184 KB | Se recortó a 640 × 640 px y se guardó como JPG de 57,3 KB, por debajo del límite de 400 KB |
+| La foto para la página personal de Mario no era cuadrada (1080 × 1440 px) y pesaba 184 KB | Se recortó a 640 × 640 px y se guardó como JPG de 57,3 KB, por debajo del límite de 400 KB | Uno de los retos ha sido transformar la idea inicial del proyecto en una propuesta de empresa, definiendo sus servicios, sus planes y un modelo de negocio coherente. Para solucionarlo, trabajé en la organización de los servicios, establecí tres planes de suscripción y elaboré una estimación de ingresos y costes para estudiar su viabilidad |
 
 _Cada integrante añade aquí los problemas que encuentre._
 
@@ -178,6 +213,8 @@ _Cada integrante añade qué herramienta ha usado y para qué._
 **Juan Rodrigo Rivero Arroyo:** para mi parte usé DeepSeek como apoyo para redactar y revisar el código y los textos del formulario, la página legal y mi perfil. Comprobé el resultado en el navegador y en móvil antes de subirlo.
 
 **Mario Pedrosa Parra:** utilicé Claude para preparar el borrador de la página de producto, las preguntas frecuentes y mi presentación personal. Revisé y probé el resultado en el ordenador y en el móvil antes de subirlo.
+
+**Pedro Núñez Mondelo:** utilicé ChatGPT como apoyo para aprender HTML, CSS y JavaScript, resolver dudas y comprender mejor la estructura, el diseño y la programación de las páginas web. Revisé el código y los resultados durante el desarrollo del proyecto.
 
 ## Probar la web en local
 
