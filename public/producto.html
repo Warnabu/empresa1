@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El producto · empresa1</title>
-  <meta name="description" content="Cómo ordena empresa1 las alertas de seguridad y quién decide.">
+  <meta name="description" content="Qué problema resuelve empresa1, cómo funciona su copiloto de alertas y qué no hace.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/producto.css">
 </head>
 <body data-raiz="../">
   <header data-cabecera></header>
@@ -14,23 +15,212 @@
   <main id="contenido">
     <section class="portadilla">
       <div class="contenedor">
+        <p class="producto__sello"><span class="etiqueta etiqueta--luz">Copiloto, no piloto automático</span></p>
         <h1>El producto</h1>
-        <p class="entradilla">Un copiloto que ordena las alertas de seguridad y explica por qué. La decisión final es siempre del analista.</p>
+        <p class="entradilla">Un copiloto que ordena las alertas de seguridad por prioridad, explica cada puntuación y deja la decisión final al analista.</p>
+        <div class="botones">
+          <a class="boton boton--luz" href="demo.html">Probar la demo</a>
+          <a class="boton boton--linea" href="#como-funciona">Cómo funciona</a>
+        </div>
       </div>
     </section>
 
-    <!-- PENDIENTE: Mario Pedrosa Parra (CPO) sustituye esta sección por el contenido definitivo -->
-    <section class="contenedor" style="padding-bottom: var(--espacio)">
-      <div class="aviso">
-        <h2>Página en preparación</h2>
-        <p>Responsable: Mario Pedrosa Parra, CPO. Aquí encontrarás:</p>
-        <ul>
-          <li>El problema: fatiga de alertas</li>
-          <li>Funcionalidades principales</li>
-          <li>Cómo funciona, paso a paso</li>
-          <li>Casos de uso</li>
-          <li>Planes (resumen y enlace)</li>
+    <section class="seccion seccion--clara" aria-labelledby="problema-titulo">
+      <div class="contenedor dos-columnas">
+        <div>
+          <p class="producto__antetitulo">El problema</p>
+          <h2 id="problema-titulo">Fatiga de alertas: cuando llegan más avisos de los que se pueden revisar</h2>
+          <p>Los equipos de seguridad reciben alertas de cortafuegos, identidad, antivirus, correo, red, servidores y datos. Cuando el volumen supera a los analistas disponibles, las alertas importantes se mezclan con cientos de falsos positivos.</p>
+          <p>Revisar deprisa no es revisar bien. La fatiga hace que las alertas repetidas se cierren por inercia y que las raras, que pueden ser las graves, esperen demasiado.</p>
+          <p>Con pocas amenazas reales, un detector con mucha exactitud puede llenar la cola de falsas alarmas. Puedes verlo con tus propios números en la <a href="calculadora.html">calculadora de falsos positivos</a>.</p>
+        </div>
+
+        <div class="tarjeta producto__cadena">
+          <h3>La cadena que queremos romper</h3>
+          <ol>
+            <li>Llegan más alertas de las que el equipo puede revisar.</li>
+            <li>Las falsas alarmas se mezclan con las que importan.</li>
+            <li>El cansancio sustituye al criterio: se cierra rápido o se pospone.</li>
+            <li>Una alerta grave acaba perdida entre el ruido.</li>
+          </ol>
+          <p>El copiloto no genera más alertas: ayuda a decidir por cuál empezar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="funciones-titulo">
+      <div class="contenedor">
+        <p class="producto__antetitulo">Funcionalidades</p>
+        <h2 id="funciones-titulo">Qué hace el copiloto</h2>
+        <p class="producto__intro">No sustituye al analista ni a las herramientas que ya generan las alertas. Se coloca entre el ruido y la decisión para que el equipo empiece por lo importante.</p>
+
+        <div class="rejilla producto__funciones">
+          <article class="tarjeta producto__funcion">
+            <span class="producto__cifra" aria-hidden="true">0–100</span>
+            <h3>Puntúa cada alerta</h3>
+            <p>Cada aviso recibe una puntuación de 0 a 100. Los umbrales de urgente y benigna se pueden ajustar según el criterio del equipo.</p>
+          </article>
+
+          <article class="tarjeta producto__funcion">
+            <span class="producto__cifra" aria-hidden="true">¿Por qué?</span>
+            <h3>Explica la puntuación</h3>
+            <p>Muestra qué factores suben o bajan la nota: severidad, activo crítico, dominio en listas de amenazas, cuenta con privilegios, fuera de horario y alertas iguales cerradas antes.</p>
+          </article>
+
+          <article class="tarjeta producto__funcion">
+            <span class="producto__cifra" aria-hidden="true">↑</span>
+            <h3>Ordena la cola</h3>
+            <p>En Asistencia, la cola se ordena de mayor a menor puntuación. En Sombra se mantiene el orden de llegada para comparar las puntuaciones con el trabajo real.</p>
+          </article>
+
+          <article class="tarjeta producto__funcion">
+            <span class="producto__cifra" aria-hidden="true">✓</span>
+            <h3>Deja la decisión al analista</h3>
+            <p>Sugiere escalar o cerrar, pero la persona decide. El registro anota quién tomó cada decisión y cuándo.</p>
+          </article>
+
+          <article class="tarjeta producto__funcion">
+            <span class="producto__cifra" aria-hidden="true">3</span>
+            <h3>Autonomía gradual</h3>
+            <p>Tres modos que también son tres planes: Sombra, Asistencia y Automatización limitada. Se empieza sin tocar nada y se da más margen solo con reglas.</p>
+          </article>
+        </div>
+
+        <p class="producto__nota">Estas funciones describen el producto. La demo las enseña con 24 alertas simuladas y un modelo con pesos puestos a mano.</p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--clara" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <p class="producto__antetitulo">Paso a paso</p>
+        <h2 id="como-titulo">Cómo funciona</h2>
+        <p class="producto__intro">El recorrido de una alerta desde que llega hasta que alguien decide qué hacer con ella.</p>
+
+        <ol class="producto__pasos">
+          <li>
+            <div>
+              <h3>Llegan las alertas</h3>
+              <p>De fuentes como cortafuegos, identidad, antivirus, correo, red, servidores o datos. Cada una trae su origen, el activo afectado y varios factores de contexto.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Se calcula la puntuación</h3>
+              <p>El modelo suma los factores y convierte el resultado en una puntuación de 0 a 100. En la demo se usa una regresión logística con pesos puestos a mano.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Se explica el resultado</h3>
+              <p>La alerta muestra qué factores suman o restan y cuánto. La explicación no es un adorno: sirve para revisar si la puntuación tiene sentido.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Se asigna una prioridad</h3>
+              <p>Según los umbrales, la alerta queda como urgente, para revisar o benigna. El equipo puede cambiar los umbrales.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Se ordena y se sugiere</h3>
+              <p>En Asistencia, la cola se ordena por puntuación. En Automatización limitada, las benignas que cumplen las reglas se cierran; el resto pasa a revisión.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Decide una persona</h3>
+              <p>El analista escala, cierra o cambia la decisión. El registro deja constancia de cada paso y de quién lo dio.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="producto__nota">En la demo, las 24 alertas son inventadas y los pesos están puestos a mano, sin entrenamiento. Sirven para entender el producto, no para medir su rendimiento.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="casos-titulo">
+      <div class="contenedor">
+        <p class="producto__antetitulo">Casos de uso</p>
+        <h2 id="casos-titulo">Tres ejemplos de uso</h2>
+        <p class="producto__intro">Son ejemplos ilustrativos para enseñar cómo encajaría el copiloto en un equipo. No son clientes reales ni resultados medidos.</p>
+
+        <div class="rejilla">
+          <article class="tarjeta producto__caso">
+            <span class="etiqueta">Ejemplo 1 · Sombra</span>
+            <h3>Una pyme con un solo analista</h3>
+            <p>El analista ya no llega a revisar todo lo que entra. Durante unas semanas, el copiloto puntúa las mismas alertas sin tocar la cola. Al comparar sus puntuaciones con las decisiones del equipo, ve dónde coincide y dónde no antes de darle más autonomía.</p>
+          </article>
+
+          <article class="tarjeta producto__caso">
+            <span class="etiqueta">Ejemplo 2 · Asistencia</span>
+            <h3>Un proveedor de seguridad con pocos analistas</h3>
+            <p>Llegan alertas de varios clientes a la vez. El copiloto ordena la cola por prioridad y explica cada puntuación; el analista empieza por lo urgente y decide en cada caso.</p>
+          </article>
+
+          <article class="tarjeta producto__caso">
+            <span class="etiqueta">Ejemplo 3 · Automatización limitada</span>
+            <h3>Un equipo con reglas claras</h3>
+            <p>Los bloqueos de escaneo de puertos desde Internet que ya se han cerrado muchas veces como benignos pueden cerrarse solos si cumplen la regla y no afectan a un activo crítico. Todo lo demás sigue pasando por revisión.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura" aria-labelledby="limites-titulo">
+      <div class="contenedor dos-columnas">
+        <div>
+          <p class="producto__antetitulo">Límites</p>
+          <h2 id="limites-titulo">Qué no hace el producto</h2>
+          <p>También importa lo que queda fuera. Un copiloto útil tiene que decir con claridad dónde termina su papel.</p>
+        </div>
+
+        <ul class="producto__limites">
+          <li><strong>No es un piloto automático.</strong> No decide por el analista en Sombra ni en Asistencia. En Automatización limitada solo cierra benignas que cumplen reglas; en la demo, nunca en activos críticos.</li>
+          <li><strong>No garantiza cero errores.</strong> Un modelo puede equivocarse. En la demo, con los umbrales iniciales, una regla de reenvío de correo que es una amenaza real queda como benigna. Por eso hay supervisión humana y el analista puede cambiar la decisión.</li>
+          <li><strong>No sustituye al analista ni a las herramientas de detección.</strong> Trabaja con las alertas que ya generan otros sistemas y ayuda a ordenar la decisión; no es un antivirus, un cortafuegos ni un SOC completo.</li>
+          <li><strong>No promete un porcentaje de reducción de alertas.</strong> No hemos medido resultados con clientes reales. La cifra del 61 % menos de alertas es de Sophos (AACT, arXiv:2505.09843), un preprint sin revisión por pares, y no es un resultado de empresa1.</li>
+          <li><strong>No entrena un modelo con datos reales.</strong> La demo usa 24 alertas simuladas y pesos puestos a mano. Sirve para explicar el producto, no para enseñar el rendimiento de un sistema entrenado.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="seccion seccion--clara" aria-labelledby="planes-titulo">
+      <div class="contenedor">
+        <p class="producto__antetitulo">Planes</p>
+        <h2 id="planes-titulo">Tres formas de trabajar, de menos a más autonomía</h2>
+        <p class="producto__intro">Los tres modos son también los tres planes. Aquí tienes un resumen sin precios; el detalle está en la página de planes.</p>
+
+        <div class="rejilla">
+          <article class="tarjeta producto__plan">
+            <span class="etiqueta">Sombra</span>
+            <h3>Predice sin actuar</h3>
+            <p>El modelo puntúa y explica cada alerta, pero no cambia la cola ni cierra nada. Sirve para comparar sus puntuaciones con las decisiones del equipo antes de darle más margen.</p>
+            <p class="producto__plan-para"><strong>Cuándo encaja:</strong> cuando el equipo quiere observar el modelo sin que toque su trabajo.</p>
+          </article>
+
+          <article class="tarjeta producto__plan">
+            <span class="etiqueta">Asistencia</span>
+            <h3>Ordena y sugiere</h3>
+            <p>La cola se ordena por prioridad y cada alerta incluye una explicación. El analista decide en cada caso: escalar, cerrar o deshacer.</p>
+            <p class="producto__plan-para"><strong>Cuándo encaja:</strong> cuando el equipo quiere empezar por lo urgente sin ceder la decisión.</p>
+          </article>
+
+          <article class="tarjeta producto__plan">
+            <span class="etiqueta">Automatización limitada</span>
+            <h3>Cierra lo benigno con reglas</h3>
+            <p>Las alertas benignas que cumplen las reglas del equipo se cierran solas. El resto pasa a revisión y, en la demo, los activos críticos nunca se cierran automáticamente.</p>
+            <p class="producto__plan-para"><strong>Cuándo encaja:</strong> cuando ya hay reglas claras y se quiere quitar de encima lo repetitivo.</p>
+          </article>
+        </div>
+
+        <div class="producto__acciones">
+          <div class="botones">
+            <a class="boton" href="planes.html">Ver los planes</a>
+            <a class="boton boton--linea" href="demo.html">Probar la demo</a>
+          </div>
+          <p><a href="faq.html">¿Tienes dudas? Consulta las preguntas frecuentes</a></p>
+        </div>
       </div>
     </section>
   </main>

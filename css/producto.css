@@ -1,0 +1,141 @@
+/* Página de producto y preguntas frecuentes */
+
+.producto__sello { margin-bottom: 1rem; }
+.producto__antetitulo {
+  margin: 0 0 .6rem;
+  color: var(--tinta-suave);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.seccion--oscura .producto__antetitulo { color: var(--luz); }
+.producto__intro {
+  max-width: 62ch;
+  margin-bottom: 2rem;
+  color: var(--tinta-suave);
+  font-size: 1.125rem;
+}
+
+/* El problema */
+.producto__cadena { border-left: 4px solid var(--luz); }
+.producto__cadena h3 { margin-bottom: 1rem; }
+.producto__cadena ol { margin: 0 0 1rem; padding-left: 1.25rem; max-width: none; }
+.producto__cadena li { margin-bottom: .55rem; padding-left: .2rem; }
+.producto__cadena li::marker { font-weight: 700; color: var(--tinta); }
+.producto__cadena p:last-child { margin-bottom: 0; color: var(--tinta-suave); }
+
+/* Funcionalidades, casos de uso y planes */
+.producto__funciones { align-items: stretch; }
+.producto__funcion,
+.producto__caso,
+.producto__plan { display: flex; flex-direction: column; gap: .65rem; }
+.producto__funcion h3,
+.producto__caso h3,
+.producto__plan h3 { margin-bottom: 0; }
+.producto__funcion p,
+.producto__caso p,
+.producto__plan p { margin-bottom: 0; color: var(--tinta-suave); }
+.producto__cifra {
+  display: inline-grid;
+  place-items: center;
+  width: fit-content;
+  min-width: 3rem;
+  height: 2rem;
+  padding: 0 .65rem;
+  border: 1px solid var(--linea);
+  border-radius: 99px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-size: .9rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.producto__caso .etiqueta,
+.producto__plan .etiqueta { align-self: flex-start; }
+.producto__plan-para {
+  margin-top: auto !important;
+  padding-top: .8rem;
+  border-top: 1px solid var(--linea);
+  color: var(--tinta) !important;
+}
+
+.producto__nota {
+  max-width: 68ch;
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linea);
+  color: var(--tinta-suave);
+  font-size: .97rem;
+}
+
+/* Cómo funciona */
+.producto__pasos {
+  display: grid;
+  gap: .9rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+  max-width: none;
+}
+.producto__pasos > li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: start;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  counter-increment: paso;
+}
+.producto__pasos > li::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1;
+}
+.producto__pasos h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.producto__pasos p { margin: 0; color: var(--tinta-suave); }
+
+/* Límites */
+.producto__limites {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: none;
+}
+.producto__limites li {
+  padding: 1rem 1.2rem;
+  border: 1px solid #3b3d45;
+  border-radius: var(--radio);
+  background: rgb(255 255 255 / .04);
+  color: #d9dbe0;
+}
+.producto__limites strong { display: block; margin-bottom: .15rem; color: #fff; }
+
+.producto__acciones { display: grid; gap: 1rem; margin-top: 2rem; }
+.producto__acciones p { margin: 0; }
+
+@media (max-width: 44rem) {
+  .producto__pasos > li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: .75rem 1rem;
+    padding: 1.1rem;
+  }
+  .producto__pasos > li::before {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: .95rem;
+  }
+}
