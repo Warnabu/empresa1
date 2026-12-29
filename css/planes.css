@@ -1,0 +1,134 @@
+
+/* ==========================================================================
+   Planes de Mariotech
+   Estilos específicos de la página de contratación.
+   ========================================================================== */
+
+.planes__introduccion {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+.planes__rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.plan h3 {
+  margin-bottom: 0;
+  font-size: 1.5rem;
+}
+
+.plan__descripcion {
+  color: var(--tinta-suave);
+  min-height: 5.2rem;
+}
+
+.plan__precio {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  margin: .25rem 0;
+}
+
+.plan__precio strong {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.plan__precio span {
+  color: var(--tinta-suave);
+}
+
+.plan ul {
+  padding-left: 1.2rem;
+  flex: 1;
+}
+
+.plan li {
+  margin-bottom: .55rem;
+}
+
+.plan .boton {
+  text-align: center;
+  margin-top: auto;
+}
+
+.plan--destacado {
+  border: 2px solid var(--tinta);
+  box-shadow: 0 .5rem 1.5rem rgb(23 24 28 / .08);
+}
+
+.planes__nota {
+  margin: 1.5rem 0 0;
+  color: var(--tinta-suave);
+  font-size: .92rem;
+}
+
+.planes__tabla {
+  margin-top: 1.5rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.planes__tabla table {
+  min-width: 43rem;
+}
+
+.planes__tabla th {
+  font-weight: 700;
+}
+
+.planes__tabla thead th {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.planes__tabla tbody th {
+  min-width: 13rem;
+}
+
+.planes__tabla tbody tr:nth-child(even) {
+  background: #f4f5f7;
+}
+
+.planes__cierre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.planes__cierre > div {
+  max-width: 42rem;
+}
+
+.planes__cierre p {
+  color: #d9dbe0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 52rem) {
+  .planes__rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .plan__descripcion {
+    min-height: 0;
+  }
+
+  .planes__cierre {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
