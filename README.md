@@ -159,6 +159,7 @@ _Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de
 | GitHub Pages muestra `404.html` desde cualquier nivel de carpetas y las rutas relativas dejan de funcionar | Es la única página con rutas absolutas (`/mariotech/...`) |
 | La demo no carga las alertas si se abre el archivo con doble clic, porque el navegador bloquea `fetch` en `file://` | Se muestra un mensaje y se usa un servidor local para probar |
 | Con los umbrales iniciales, el modelo da por benigna una amenaza real: una regla de reenvío de correo | Se deja así y se explica en los resultados, porque muestra por qué hace falta supervisión humana |
+| Al cambiar el nombre provisional, la dirección de GitHub Pages cambió de `/empresa1/` a `/mariotech/` y la antigua dejó de servir | Se actualizaron las rutas absolutas de `404.html` y de `scripts/comprobar.py`, y se publicó de nuevo |
 | En el formulario de contacto, el botón «Limpiar» no vaciaba los campos porque el evento `reset` volvía a llamar a `formulario.reset()` después de `preventDefault()` | Se dejó que el navegador hiciera el reset nativo y el script solo limpia los errores y la confirmación |
 | La foto para la página personal de Mario no era cuadrada (1080 × 1440 px) y pesaba 184 KB | Se recortó a 640 × 640 px y se guardó como JPG de 57,3 KB, por debajo del límite de 400 KB |
 
