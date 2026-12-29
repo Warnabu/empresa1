@@ -174,7 +174,7 @@ _Cada integrante añade qué herramienta ha usado y para qué._
 
 **Juan Rodrigo Rivero Arroyo:** para mi parte usé DeepSeek como apoyo para redactar y revisar el código y los textos del formulario, la página legal y mi perfil. Comprobé el resultado en el navegador y en móvil antes de subirlo.
 
-**Mario Pedrosa Parra:** para mi parte usé Claude como apoyo para redactar y revisar el código y los textos de la página de producto, las preguntas frecuentes y mi perfil. Comprobé el resultado en el navegador y en móvil antes de subirlo.
+**Mario Pedrosa Parra:** utilicé Claude para preparar el borrador de la página de producto, las preguntas frecuentes y mi presentación personal. Revisé y probé el resultado en el ordenador y en el móvil antes de subirlo.
 
 ## Probar la web en local
 
