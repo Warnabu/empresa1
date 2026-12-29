@@ -1,11 +1,11 @@
-# empresa1
+# Mariotech
 
 Copiloto de triaje: ordena las alertas de seguridad por prioridad, explica cada puntuación y deja la decisión en manos del analista.
 
-- **Web publicada:** https://warnabu.github.io/empresa1/
-- **Repositorio:** https://github.com/Warnabu/empresa1
+- **Web publicada:** https://warnabu.github.io/mariotech/
+- **Repositorio:** https://github.com/Warnabu/mariotech
 
-> empresa1 es una startup ficticia creada para la Práctica 2 de Introducción a la Ingeniería Informática (Universidad Francisco de Vitoria, curso 2026-2027). El nombre es provisional.
+> Mariotech es una startup ficticia creada para la Práctica 2 de Introducción a la Ingeniería Informática (Universidad Francisco de Vitoria, curso 2026-2027).
 
 Este archivo es el **Documento de Diseño Detallado (DDD)** del proyecto.
 
@@ -24,7 +24,7 @@ Este archivo es el **Documento de Diseño Detallado (DDD)** del proyecto.
 
 ## 1. Diseño del producto
 
-La Práctica 1 estudió el aprendizaje automático en ciberseguridad y llegó a una conclusión: su valor está en tareas acotadas y supervisadas, como un copiloto y no como un piloto automático. empresa1 convierte esa idea en un producto.
+La Práctica 1 estudió el aprendizaje automático en ciberseguridad y llegó a una conclusión: su valor está en tareas acotadas y supervisadas, como un copiloto y no como un piloto automático. Mariotech convierte esa idea en un producto.
 
 - **Problema:** los equipos de seguridad reciben más alertas de las que pueden revisar. Aparece la fatiga de alertas y las importantes se pierden entre falsos positivos.
 - **Usuarios:** pymes y proveedores de seguridad gestionada con pocos analistas.
@@ -80,7 +80,7 @@ flowchart TD
   E --> E6["carlos.html"]
 ```
 
-El menú enlaza las ocho páginas principales y el pie, las otras cuatro. Las páginas personales se abren desde el organigrama. La web incluye también un [mapa del sitio](https://warnabu.github.io/empresa1/public/mapa.html).
+El menú enlaza las ocho páginas principales y el pie, las otras cuatro. Las páginas personales se abren desde el organigrama. La web incluye también un [mapa del sitio](https://warnabu.github.io/mariotech/public/mapa.html).
 
 ## 4. Tecnologías utilizadas
 
@@ -111,7 +111,7 @@ _Pendiente: una línea por integrante._
 ## 5. Decisiones técnicas
 
 - **Cabecera y pie en un solo archivo.** `js/sitio.js` los genera en todas las páginas, así un cambio en el menú se hace una vez. A cambio, el menú necesita JavaScript; sin él se ofrece un enlace al mapa del sitio.
-- **Rutas relativas.** La web se publica en una subcarpeta (`/empresa1/`), por lo que una ruta como `/css/global.css` fallaría. Cada página indica en `data-raiz` cómo llegar a la raíz.
+- **Rutas relativas.** La web se publica en una subcarpeta (`/mariotech/`), por lo que una ruta como `/css/global.css` fallaría. Cada página indica en `data-raiz` cómo llegar a la raíz.
 - **Tipografía propia.** Se sirve desde el repositorio y así no se envían datos de los visitantes a terceros.
 - **Modelo explicable.** La demo usa una regresión logística porque se puede mostrar cuánto aporta cada factor. Los pesos se han puesto a mano: no es un modelo entrenado y sus resultados no miden el rendimiento de un producto real.
 - **Un responsable por archivo.** Reduce los conflictos de Git en un equipo con niveles distintos.
@@ -156,7 +156,7 @@ _Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de
 
 | Problema | Solución |
 |---|---|
-| GitHub Pages muestra `404.html` desde cualquier nivel de carpetas y las rutas relativas dejan de funcionar | Es la única página con rutas absolutas (`/empresa1/...`) |
+| GitHub Pages muestra `404.html` desde cualquier nivel de carpetas y las rutas relativas dejan de funcionar | Es la única página con rutas absolutas (`/mariotech/...`) |
 | La demo no carga las alertas si se abre el archivo con doble clic, porque el navegador bloquea `fetch` en `file://` | Se muestra un mensaje y se usa un servidor local para probar |
 | Con los umbrales iniciales, el modelo da por benigna una amenaza real: una regla de reenvío de correo | Se deja así y se explica en los resultados, porque muestra por qué hace falta supervisión humana |
 | En el formulario de contacto, el botón «Limpiar» no vaciaba los campos porque el evento `reset` volvía a llamar a `formulario.reset()` después de `preventDefault()` | Se dejó que el navegador hiciera el reset nativo y el script solo limpia los errores y la confirmación |

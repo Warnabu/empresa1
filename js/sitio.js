@@ -39,7 +39,7 @@
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <div class="cabecera">
       <div class="contenedor cabecera__fila">
-        <a class="marca" href="${raiz}index.html">empresa1</a>
+        <a class="marca" href="${raiz}index.html">Mariotech</a>
         <nav aria-label="Principal">
           <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
           <ul class="menu" id="menu">${enlaces(MENU)}</ul>
@@ -52,12 +52,12 @@
       <div class="contenedor">
         <div class="rejilla">
           <div>
-            <p><a class="marca" href="${raiz}index.html">empresa1</a></p>
+            <p><a class="marca" href="${raiz}index.html">Mariotech</a></p>
             <p>Menos ruido, mejores decisiones.</p>
           </div>
           <nav aria-label="Más páginas"><ul>${enlaces(PIE)}</ul></nav>
         </div>
-        <p class="pie__legal">empresa1 es una startup ficticia creada como práctica de Introducción a la Ingeniería Informática en la Universidad Francisco de Vitoria. No presta servicios reales.</p>
+        <p class="pie__legal">Mariotech es una startup ficticia creada como práctica de Introducción a la Ingeniería Informática en la Universidad Francisco de Vitoria. No presta servicios reales.</p>
       </div>
     </div>`;
 

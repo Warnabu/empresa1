@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 RAIZ = Path(__file__).resolve().parent.parent
-PREFIJO_PAGES = "/empresa1/"
+PREFIJO_PAGES = "/mariotech/"
 PESO_MAXIMO_KB = 400
 
 
