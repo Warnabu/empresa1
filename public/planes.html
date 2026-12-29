@@ -1,41 +1,176 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planes · Mariotech</title>
-  <meta name="description" content="Modalidades de contratación de Mariotech.">
+  <meta name="description" content="Conoce los planes de Mariotech: Sombra, Asistencia y Automatización limitada.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/planes.css">
 </head>
 <body data-raiz="../">
   <header data-cabecera></header>
-
   <main id="contenido">
     <section class="portadilla">
       <div class="contenedor">
         <h1>Planes</h1>
-        <p class="entradilla">Tres formas de trabajar con el modelo, de menos a más autonomía.</p>
+        <p class="entradilla">
+          Tres formas de trabajar con el copiloto de Mariotech.
+          Empieza con supervisión y avanza hacia una mayor autonomía
+          cuando tu equipo esté preparado.
+        </p>
       </div>
     </section>
 
-    <!-- PENDIENTE: Pedro Núñez Mondelo (CEO y CFO) sustituye esta sección por el contenido definitivo -->
-    <section class="contenedor" style="padding-bottom: var(--espacio)">
-      <div class="aviso">
-        <h2>Página en preparación</h2>
-        <p>Responsable: Pedro Núñez Mondelo, CEO y CFO. Aquí encontrarás:</p>
-        <ul>
-          <li>Sombra: el modelo predice sin actuar</li>
-          <li>Asistencia: el modelo sugiere</li>
-          <li>Automatización limitada: cierra alertas benignas con reglas</li>
-          <li>Comparativa de planes</li>
-        </ul>
+    <section class="seccion seccion--clara">
+      <div class="contenedor">
+        <div class="planes__introduccion">
+          <h2>Elige el nivel de autonomía</h2>
+          <p>
+            Todos los planes parten de la misma idea: ayudar a los equipos
+            de seguridad a ordenar sus alertas y dedicar más tiempo a las
+            que realmente necesitan atención.
+          </p>
+        </div>
+
+        <div class="planes__rejilla">
+          <article class="tarjeta plan">
+            <span class="etiqueta">Supervisión completa</span>
+            <h3>Sombra</h3>
+            <p class="plan__descripcion">
+              El modelo analiza y predice prioridades, pero no modifica
+              el trabajo del analista.
+            </p>
+            <p class="plan__precio">
+              <strong>39 €</strong><span>/ mes</span>
+            </p>
+            <ul>
+              <li>Evaluación de alertas.</li>
+              <li>Puntuación de prioridad.</li>
+              <li>Explicación de las predicciones.</li>
+              <li>Decisión siempre en manos del analista.</li>
+            </ul>
+            <a class="boton boton--linea" href="contacto.html">Consultar este plan</a>
+          </article>
+
+          <article class="tarjeta plan plan--destacado">
+            <span class="etiqueta etiqueta--luz">Plan intermedio</span>
+            <h3>Asistencia</h3>
+            <p class="plan__descripcion">
+              El copiloto organiza las alertas y recomienda cuáles
+              deberían revisarse primero.
+            </p>
+            <p class="plan__precio">
+              <strong>89 €</strong><span>/ mes</span>
+            </p>
+            <ul>
+              <li>Todo lo incluido en Sombra.</li>
+              <li>Ordenación de alertas por prioridad.</li>
+              <li>Recomendaciones para el analista.</li>
+              <li>Supervisión humana de cada decisión.</li>
+            </ul>
+            <a class="boton boton--luz" href="contacto.html">Consultar este plan</a>
+          </article>
+
+          <article class="tarjeta plan">
+            <span class="etiqueta">Mayor autonomía</span>
+            <h3>Automatización limitada</h3>
+            <p class="plan__descripcion">
+              El sistema puede cerrar alertas benignas cuando cumplen
+              las reglas definidas por el equipo.
+            </p>
+            <p class="plan__precio">
+              <strong>179 €</strong><span>/ mes</span>
+            </p>
+            <ul>
+              <li>Todo lo incluido en Asistencia.</li>
+              <li>Cierre automático de alertas benignas.</li>
+              <li>Aplicación de reglas acordadas.</li>
+              <li>Revisión humana para los demás casos.</li>
+            </ul>
+            <a class="boton boton--linea" href="contacto.html">Consultar este plan</a>
+          </article>
+        </div>
+
+        <p class="planes__nota">
+          Precios orientativos e hipotéticos, establecidos para el proyecto
+          académico. No corresponden a tarifas comerciales reales.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2>Comparativa de planes</h2>
+        <p>Estas son las principales diferencias entre las tres modalidades.</p>
+        <div class="tabla-ancha planes__tabla">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Funcionalidad</th>
+                <th scope="col">Sombra</th>
+                <th scope="col">Asistencia</th>
+                <th scope="col">Automatización limitada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Analizar alertas</th>
+                <td>Sí</td><td>Sí</td><td>Sí</td>
+              </tr>
+              <tr>
+                <th scope="row">Asignar puntuación</th>
+                <td>Sí</td><td>Sí</td><td>Sí</td>
+              </tr>
+              <tr>
+                <th scope="row">Explicar prioridades</th>
+                <td>Sí</td><td>Sí</td><td>Sí</td>
+              </tr>
+              <tr>
+                <th scope="row">Recomendar orden de revisión</th>
+                <td>No</td><td>Sí</td><td>Sí</td>
+              </tr>
+              <tr>
+                <th scope="row">Cerrar alertas benignas automáticamente</th>
+                <td>No</td><td>No</td><td>Sí, con reglas</td>
+              </tr>
+              <tr>
+                <th scope="row">Supervisión humana</th>
+                <td>Completa</td><td>Completa</td>
+                <td>En los casos que no cumplen las reglas</td>
+              </tr>
+              <tr>
+                <th scope="row">Precio mensual</th>
+                <td>39 €</td><td>89 €</td><td>179 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura">
+      <div class="contenedor planes__cierre">
+        <div>
+          <h2>La seguridad necesita criterio, no solo automatización.</h2>
+          <p>
+            Mariotech ayuda a priorizar el trabajo sin quitar al equipo
+            el control de las decisiones importantes.
+          </p>
+        </div>
+        <a class="boton boton--luz" href="contacto.html">Solicitar información</a>
       </div>
     </section>
   </main>
-
   <footer data-pie></footer>
-  <noscript><p class="contenedor">Activa JavaScript para ver el menú o usa el <a href="../public/mapa.html">mapa del sitio</a>.</p></noscript>
+  <noscript>
+    <p class="contenedor">
+      Activa JavaScript para ver el menú o usa el
+      <a href="mapa.html">mapa del sitio</a>.
+    </p>
+  </noscript>
   <script src="../js/sitio.js"></script>
 </body>
 </html>
