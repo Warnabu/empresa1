@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Preguntas frecuentes · empresa1</title>
-  <meta name="description" content="Dudas habituales sobre empresa1.">
+  <meta name="description" content="Dudas frecuentes sobre el copiloto de alertas de empresa1, los datos y los planes.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/producto.css">
 </head>
 <body data-raiz="../">
   <header data-cabecera></header>
@@ -15,20 +16,114 @@
     <section class="portadilla">
       <div class="contenedor">
         <h1>Preguntas frecuentes</h1>
-        <p class="entradilla">Respuestas claras a lo que suele preguntarse antes de probar el producto.</p>
+        <p class="entradilla">Diez dudas habituales sobre el producto, los datos y los planes. Pulsa una pregunta para ver la respuesta.</p>
       </div>
     </section>
 
-    <!-- PENDIENTE: Mario Pedrosa Parra (CPO) sustituye esta sección por el contenido definitivo -->
-    <section class="contenedor" style="padding-bottom: var(--espacio)">
-      <div class="aviso">
-        <h2>Página en preparación</h2>
-        <p>Responsable: Mario Pedrosa Parra, CPO. Aquí encontrarás:</p>
-        <ul>
-          <li>Sobre el producto</li>
-          <li>Sobre los datos y la privacidad</li>
-          <li>Sobre planes y contratación</li>
-        </ul>
+    <section class="seccion seccion--clara">
+      <div class="contenedor faq">
+        <nav class="faq__indice tarjeta" aria-labelledby="faq-indice-titulo">
+          <h2 id="faq-indice-titulo">En esta página</h2>
+          <ul>
+            <li><a href="#faq-producto">Producto</a></li>
+            <li><a href="#faq-datos">Datos y privacidad</a></li>
+            <li><a href="#faq-planes">Planes</a></li>
+          </ul>
+        </nav>
+
+        <div class="faq__contenido">
+          <section class="faq__grupo" id="faq-producto" aria-labelledby="faq-producto-titulo">
+            <h2 id="faq-producto-titulo">Producto</h2>
+
+            <details class="faq__item">
+              <summary>¿Qué es empresa1 y qué hace?</summary>
+              <div class="faq__respuesta">
+                <p>Es un copiloto de triaje para equipos de seguridad. Ordena las alertas por prioridad, explica cada puntuación de 0 a 100 y deja la decisión final al analista. No sustituye a la persona que analiza: le quita ruido para que empiece por lo importante.</p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>¿Cómo calcula la puntuación de una alerta?</summary>
+              <div class="faq__respuesta">
+                <p>En la demo, una regresión logística suma varios factores: severidad, si el activo es crítico, si el dominio o la IP están en listas de amenazas, si la cuenta tiene privilegios, si ocurre fuera de horario y si hay alertas iguales cerradas antes como benignas. El resultado se convierte en una puntuación de 0 a 100 y se muestran los factores que más suben o bajan la nota.</p>
+                <p>Los pesos están puestos a mano, no entrenados con datos reales.</p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>¿Por qué una alerta puede quedar como benigna si es peligrosa?</summary>
+              <div class="faq__respuesta">
+                <p>Porque el modelo solo mira los factores que se le han dado y puede equivocarse. En la demo, con los umbrales iniciales, una regla de reenvío de correo a un dominio externo que es una amenaza real queda como benigna.</p>
+                <p>Ese fallo se deja visible a propósito: sirve para recordar que el analista tiene la última palabra y que la automatización debe ser limitada y supervisada.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="faq__grupo" id="faq-datos" aria-labelledby="faq-datos-titulo">
+            <h2 id="faq-datos-titulo">Datos y privacidad</h2>
+
+            <details class="faq__item">
+              <summary>¿Qué datos usa la demo?</summary>
+              <div class="faq__respuesta">
+                <p>Solo 24 alertas simuladas que están en el repositorio. No se conecta a tus herramientas de seguridad ni pide datos de una empresa real. Cada alerta inventada trae un origen, un activo y los factores que necesita el modelo.</p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>¿Se guardan mis decisiones al usar la demo?</summary>
+              <div class="faq__respuesta">
+                <p>No. Las decisiones y el registro viven solo en la memoria de la página mientras está abierta. Si recargas o cierras, se pierden; no se envían a ningún servidor ni se guardan en el navegador.</p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>¿Qué pasa con los datos del formulario de contacto?</summary>
+              <div class="faq__respuesta">
+                <p>Nada: el formulario es una simulación. No envía ni guarda datos; al pulsar el botón, el navegador solo valida lo escrito y muestra un resumen en la página. Puedes leerlo en <a href="legal.html#privacidad">la política de privacidad</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>¿La web usa cookies o seguimiento?</summary>
+              <div class="faq__respuesta">
+                <p>La web no usa cookies ni herramientas de analítica, publicidad o seguimiento. Está alojada en GitHub Pages, que puede registrar datos técnicos como la dirección IP según su propia política; el equipo del proyecto no accede a esos registros. Tienes el detalle en <a href="legal.html#privacidad">la política de privacidad</a>.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="faq__grupo" id="faq-planes" aria-labelledby="faq-planes-titulo">
+            <h2 id="faq-planes-titulo">Planes</h2>
+
+            <details class="faq__item">
+              <summary>¿En qué se diferencian Sombra, Asistencia y Automatización limitada?</summary>
+              <div class="faq__respuesta">
+                <p>Son los tres modos y a la vez los tres planes. En Sombra el modelo puntúa y explica, pero no cambia la cola ni actúa. En Asistencia ordena la cola y sugiere; la persona decide en cada alerta. En Automatización limitada se cierran solas las alertas benignas que cumplen las reglas del equipo; el resto pasa a revisión. En la demo, los activos críticos nunca se cierran automáticamente.</p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>¿Puedo empezar en un modo y pasar a otro después?</summary>
+              <div class="faq__respuesta">
+                <p>La idea es empezar por Sombra para comparar el modelo con el equipo sin tocar nada y darle más margen poco a poco. En la demo puedes cambiar de modo y de umbrales cuando quieras; en un producto real, el cambio lo decidiría el equipo según los resultados que vaya viendo.</p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>¿Cuánto cuestan los planes?</summary>
+              <div class="faq__respuesta">
+                <p>En esta página no hay precios: el resumen es solo de funcionamiento. Además, empresa1 es una startup ficticia de una práctica de clase, así que no hay contratación ni pagos reales. El detalle de los planes está en <a href="planes.html">la página de planes</a>.</p>
+              </div>
+            </details>
+          </section>
+
+          <div class="aviso faq__aviso">
+            <p><strong>¿Quieres verlo antes de seguir?</strong> La demo tiene 24 alertas simuladas y se puede probar sin instalar nada.</p>
+            <div class="botones">
+              <a class="boton" href="demo.html">Probar la demo</a>
+              <a class="boton boton--linea" href="producto.html">Volver al producto</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
