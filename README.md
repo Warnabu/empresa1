@@ -104,6 +104,8 @@ _Pendiente: una línea por integrante._
 
 **Juan Rodrigo Rivero Arroyo:** aprendí a validar un formulario en el navegador, a mostrar errores accesibles junto a cada campo y a usar `textContent` en lugar de `innerHTML` para evitar XSS.
 
+**Mario Pedrosa Parra:** aprendí a organizar una página HTML con secciones, títulos y listas, y a crear preguntas desplegables con `details` y `summary` sin JavaScript.
+
 ## 5. Decisiones técnicas
 
 - **Cabecera y pie en un solo archivo.** `js/sitio.js` los genera en todas las páginas, así un cambio en el menú se hace una vez. A cambio, el menú necesita JavaScript; sin él se ofrece un enlace al mapa del sitio.
@@ -156,6 +158,7 @@ _Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de
 | La demo no carga las alertas si se abre el archivo con doble clic, porque el navegador bloquea `fetch` en `file://` | Se muestra un mensaje y se usa un servidor local para probar |
 | Con los umbrales iniciales, el modelo da por benigna una amenaza real: una regla de reenvío de correo | Se deja así y se explica en los resultados, porque muestra por qué hace falta supervisión humana |
 | En el formulario de contacto, el botón «Limpiar» no vaciaba los campos porque el evento `reset` volvía a llamar a `formulario.reset()` después de `preventDefault()` | Se dejó que el navegador hiciera el reset nativo y el script solo limpia los errores y la confirmación |
+| La foto para la página personal de Mario no era cuadrada (1080 × 1440 px) y pesaba 184 KB | Se recortó a 640 × 640 px y se guardó como JPG de 57,3 KB, por debajo del límite de 400 KB |
 
 _Cada integrante añade aquí los problemas que encuentre._
 
@@ -170,6 +173,8 @@ El enunciado permite usar IA como apoyo. La arquitectura, el código y los texto
 _Cada integrante añade qué herramienta ha usado y para qué._
 
 **Juan Rodrigo Rivero Arroyo:** para mi parte usé DeepSeek como apoyo para redactar y revisar el código y los textos del formulario, la página legal y mi perfil. Comprobé el resultado en el navegador y en móvil antes de subirlo.
+
+**Mario Pedrosa Parra:** para mi parte usé Claude como apoyo para redactar y revisar el código y los textos de la página de producto, las preguntas frecuentes y mi perfil. Comprobé el resultado en el navegador y en móvil antes de subirlo.
 
 ## Probar la web en local
 
