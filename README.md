@@ -32,7 +32,11 @@ La Práctica 1 estudió el aprendizaje automático en ciberseguridad y llegó a 
 - **Autonomía gradual:** sombra (predice sin actuar), asistencia (sugiere) y automatización limitada (cierra alertas benignas con reglas).
 
 <!-- MARIO: inicio -->
-_Pendiente (Mario, CPO): necesidades de los usuarios, casos de uso y prioridades del producto._
+**Necesidades de los usuarios.** Los equipos de seguridad con pocos analistas reciben más alertas de las que pueden revisar. Necesitan ordenar la cola por prioridad, entender por qué una alerta merece atención antes que otra y no perder las graves entre falsos positivos. También necesitan mantener el control: saber qué propone el sistema, decidir ellos y dejar registro de cada decisión.
+
+**Casos de uso.** Los tres modos de uso son también los tres planes. En **Sombra**, el equipo compara las puntuaciones del modelo con sus propias decisiones sin cambiar la cola. En **Asistencia**, el copiloto ordena las alertas y sugiere, y el analista decide en cada caso. En **Automatización limitada**, se cierran solas las alertas benignas que cumplen las reglas acordadas y el resto pasa a revisión. Son escenarios de diseño, no clientes reales ni resultados medidos.
+
+**Prioridades del producto.** Primero, que cada puntuación se pueda explicar; después, que la decisión final y el registro queden en manos del equipo; y por último, que la autonomía se pueda dar por pasos, empezando por Sombra y avanzando solo cuando el equipo lo considere. Por eso el producto es un copiloto y no un piloto automático.
 <!-- MARIO: fin -->
 
 <!-- PEDRO: inicio -->
