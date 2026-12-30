@@ -1,0 +1,100 @@
+
+/* Estilos propios de la página del blog */
+
+/* Introducción */
+.blog-intro {
+  max-width: 700px;
+  margin-bottom: 2.5rem;
+}
+
+.blog-intro p {
+  color: var(--tinta-suave);
+}
+
+/* Zona de filtros */
+.blog-filtros {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+.blog-filtros p {
+  margin-bottom: .8rem;
+}
+
+/* Botones de los filtros */
+.blog-filtros button {
+  font-size: .95rem;
+  transition: background-color .2s ease;
+}
+
+.blog-filtros button[aria-pressed="true"] {
+  background: var(--luz);
+  border-color: var(--luz);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+/* Tarjetas de artículos */
+.blog-articulos {
+  align-items: stretch;
+}
+
+.blog-articulo {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.blog-articulo h2 {
+  font-size: 1.45rem;
+  margin-bottom: .25rem;
+}
+
+.blog-articulo p {
+  margin-bottom: .5rem;
+}
+
+/* Enlaces a las fuentes */
+.blog-fuente {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linea);
+  font-size: .9rem;
+  color: var(--tinta-suave);
+}
+
+.blog-fuente a {
+  font-weight: 650;
+}
+
+/* Mensaje cuando no hay resultados */
+.blog-sin-resultados {
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+/* Adaptación a móviles */
+@media (max-width: 600px) {
+  .blog-filtros .botones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .blog-filtros button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .blog-articulo {
+    padding: 1.2rem;
+  }
+
+  .blog-articulo h2 {
+    font-size: 1.3rem;
+  }
+}
