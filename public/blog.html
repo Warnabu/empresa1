@@ -3,37 +3,301 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Blog · Mariotech</title>
-  <meta name="description" content="Novedades y análisis sobre aprendizaje automático y ciberseguridad.">
+  <meta name="description" content="Artículos sobre ciberseguridad, aprendizaje automático y automatización supervisada.">
+
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/blog.css">
 </head>
+
 <body data-raiz="../">
+
   <header data-cabecera></header>
 
   <main id="contenido">
+
     <section class="portadilla">
       <div class="contenedor">
         <h1>Blog</h1>
-        <p class="entradilla">Análisis, casos de uso e hitos del proyecto.</p>
+        <p class="entradilla">
+          Ideas, investigaciones y avances sobre ciberseguridad
+          y aprendizaje automático.
+        </p>
       </div>
     </section>
 
-    <!-- PENDIENTE: Javier Mesones Martín (CMO) sustituye esta sección por el contenido definitivo -->
-    <section class="contenedor" style="padding-bottom: var(--espacio)">
-      <div class="aviso">
-        <h2>Página en preparación</h2>
-        <p>Responsable: Javier Mesones Martín, CMO. Aquí encontrarás:</p>
-        <ul>
-          <li>Artículos</li>
-          <li>Hitos del proyecto</li>
-        </ul>
+    <section class="contenedor seccion">
+
+      <div class="blog-intro">
+        <h2>Lo que hay detrás de las alertas</h2>
+        <p>
+          Compartimos información sobre los problemas que
+          queremos resolver y las tecnologías que utilizamos.
+          Nuestro objetivo es reducir el ruido sin quitarle
+          al analista el control de las decisiones.
+        </p>
       </div>
+
+      <div class="blog-filtros" aria-label="Filtrar artículos por tema">
+        <p><strong>Filtrar por tema:</strong></p>
+
+        <div class="botones">
+          <button class="boton boton--linea" type="button"
+                  data-filtro="todos" aria-pressed="true">
+            Todos
+          </button>
+
+          <button class="boton boton--linea" type="button"
+                  data-filtro="ciberseguridad" aria-pressed="false">
+            Ciberseguridad
+          </button>
+
+          <button class="boton boton--linea" type="button"
+                  data-filtro="aprendizaje" aria-pressed="false">
+            Aprendizaje automático
+          </button>
+
+          <button class="boton boton--linea" type="button"
+                  data-filtro="automatizacion" aria-pressed="false">
+            Automatización
+          </button>
+
+          <button class="boton boton--linea" type="button"
+                  data-filtro="proyecto" aria-pressed="false">
+            Proyecto
+          </button>
+        </div>
+      </div>
+
+      <div class="rejilla blog-articulos" id="lista-articulos">
+
+        <article class="tarjeta blog-articulo"
+                 data-tema="ciberseguridad">
+
+          <span class="etiqueta">Ciberseguridad</span>
+
+          <h2>
+            ¿Y si recibes tantas alertas que acabas ignorando
+            las importantes?
+          </h2>
+
+          <p>
+            Los analistas de ciberseguridad reciben notificaciones
+            constantemente. El problema es que no todas
+            representan una amenaza real.
+          </p>
+
+          <p>
+            Cuando se acumulan alertas repetidas o poco relevantes,
+            investigar cada una consume tiempo y dificulta
+            identificar las verdaderamente peligrosas.
+          </p>
+
+          <p>
+            A este problema se le conoce como fatiga de alertas.
+            Un estudio presentado en USENIX Security 2024 analizó
+            115 millones de alertas de un centro de seguridad
+            durante cuatro años. En ese caso concreto, solo una
+            pequeña parte estaba relacionada con ataques reales.
+          </p>
+
+          <p>
+            Nuestra propuesta es ayudar a ordenar las alertas
+            según su prioridad, explicar por qué reciben una
+            puntuación y dejar la decisión final en manos
+            del analista.
+          </p>
+
+          <p>
+            <strong>Menos ruido, mejores decisiones.</strong>
+          </p>
+
+          <p class="blog-fuente">
+            Fuente:
+            <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/yang-limin"
+               target="_blank" rel="noopener noreferrer">
+              Yang et al. (2024), USENIX Security.
+            </a>
+          </p>
+
+        </article>
+
+
+        <article class="tarjeta blog-articulo"
+                 data-tema="aprendizaje">
+
+          <span class="etiqueta">Aprendizaje automático</span>
+
+          <h2>
+            ¿Por qué un modelo con un 99 % de exactitud
+            puede no ser suficiente?
+          </h2>
+
+          <p>
+            Cuando evaluamos un modelo de aprendizaje automático,
+            es habitual fijarse en su exactitud. Esta medida
+            indica qué proporción de predicciones ha acertado.
+          </p>
+
+          <p>
+            Sin embargo, en ciberseguridad las amenazas reales
+            pueden ser mucho menos frecuentes que los eventos
+            normales. Por eso, un modelo puede acertar en la
+            mayoría de los casos y aun así generar demasiadas
+            falsas alarmas.
+          </p>
+
+          <p>
+            También debemos tener en cuenta otras medidas,
+            como la precisión y la sensibilidad. Nos ayudan
+            a entender cuántas alertas detectadas son realmente
+            amenazas y cuántas amenazas conseguimos encontrar.
+          </p>
+
+          <p>
+            Hemos preparado una calculadora para modificar
+            los valores y comprobar cómo influye la frecuencia
+            de las amenazas en los resultados.
+          </p>
+
+          <a class="boton boton--linea"
+             href="calculadora.html">
+            Probar la calculadora
+          </a>
+
+          <p class="blog-fuente">
+            Fuente:
+            <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/arp"
+               target="_blank" rel="noopener noreferrer">
+              Arp et al. (2022), USENIX Security.
+            </a>
+          </p>
+
+        </article>
+
+
+        <article class="tarjeta blog-articulo"
+                 data-tema="automatizacion">
+
+          <span class="etiqueta">Automatización</span>
+
+          <h2>
+            Automatizar sin perder el control:
+            ¿qué es la automatización supervisada?
+          </h2>
+
+          <p>
+            Automatizar una tarea significa permitir que un
+            sistema realice determinadas operaciones sin que
+            una persona tenga que repetirlas manualmente.
+          </p>
+
+          <p>
+            Pero en ciberseguridad no todas las decisiones
+            deberían dejarse en manos de una máquina.
+            Una decisión incorrecta puede afectar a sistemas
+            o usuarios.
+          </p>
+
+          <p>
+            La automatización supervisada combina ambas partes:
+            el sistema analiza la información, propone acciones
+            y ejecuta únicamente aquellas que están permitidas
+            por las reglas establecidas. Las decisiones
+            importantes siguen bajo supervisión humana.
+          </p>
+
+          <p>
+            En nuestro proyecto existen tres modos:
+            Sombra, Asistencia y Automatización limitada.
+            Cada uno permite un nivel diferente de intervención.
+          </p>
+
+          <p>
+            La idea es sencilla: aprovechar la tecnología
+            sin sustituir el criterio del analista.
+          </p>
+
+          <p class="blog-fuente">
+            Fuente:
+            <a href="https://csrc.nist.gov/pubs/sp/800/137/final"
+               target="_blank" rel="noopener noreferrer">
+              NIST SP 800-137: Information Security
+              Continuous Monitoring.
+            </a>
+          </p>
+
+        </article>
+
+
+        <article class="tarjeta blog-articulo"
+                 data-tema="proyecto">
+
+          <span class="etiqueta">Nuestro proyecto</span>
+
+          <h2>
+            De la investigación a una primera demostración
+          </h2>
+
+          <p>
+            Nuestro proyecto nace de una práctica anterior
+            sobre el uso del aprendizaje automático en
+            ciberseguridad.
+          </p>
+
+          <p>
+            A partir de esa investigación planteamos una idea:
+            desarrollar un copiloto que ayude a los analistas
+            a gestionar las alertas de seguridad.
+          </p>
+
+          <p>
+            Uno de los avances del proyecto ha sido disponer
+            de una demostración y una calculadora interactiva.
+            Con ellas podemos explorar cómo se presentan
+            las alertas y cómo influyen los falsos positivos
+            en la evaluación de un detector.
+          </p>
+
+          <p>
+            También hemos definido tres modos de funcionamiento:
+            Sombra, Asistencia y Automatización limitada.
+            Cada modo establece un nivel diferente de
+            intervención del sistema.
+          </p>
+
+          <p>
+            Todavía es un proyecto académico. Nuestro objetivo
+            es construir una propuesta comprensible y explicar
+            sus decisiones, sin presentar ejemplos como
+            resultados comerciales reales.
+          </p>
+
+        </article>
+
+      </div>
+
+      <p class="blog-sin-resultados" id="sin-resultados" hidden>
+        No hay artículos para este tema.
+      </p>
+
     </section>
+
   </main>
 
   <footer data-pie></footer>
-  <noscript><p class="contenedor">Activa JavaScript para ver el menú o usa el <a href="../public/mapa.html">mapa del sitio</a>.</p></noscript>
+
+  <noscript>
+    <p class="contenedor">
+      Activa JavaScript para ver el menú o usa el
+      <a href="../public/mapa.html">mapa del sitio</a>.
+    </p>
+  </noscript>
+
   <script src="../js/sitio.js"></script>
+  <script src="../js/blog.js"></script>
+
 </body>
 </html>
