@@ -57,6 +57,8 @@ p, ul, ol { margin: 0 0 1.1em; max-width: 68ch; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--luz); }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--luz); }
+/* Sobre fondo oscuro el contorno oscuro no se ve: aquí va en amarillo y separado del elemento */
+.seccion--oscura :focus-visible, .pie :focus-visible { outline-color: var(--luz); box-shadow: none; }
 
 /* --- Estructura --- */
 .contenedor { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
