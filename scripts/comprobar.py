@@ -61,7 +61,10 @@ def main():
             errores.append(f"{nombre}: tiene {lector.h1} <h1> y debe tener uno")
         if lector.sin_alt:
             errores.append(f"{nombre}: {lector.sin_alt} imagen(es) sin alt")
-        if "PENDIENTE" in pagina.read_text(encoding="utf-8"):
+        texto = pagina.read_text(encoding="utf-8")
+        if not texto.lstrip().lower().startswith("<!doctype html>") or "```" in texto:
+            errores.append(f"{nombre}: hay restos de texto pegado fuera del HTML")
+        if "PENDIENTE" in texto:
             avisos.append(f"{nombre}: contenido pendiente")
 
         for ruta in lector.rutas:
