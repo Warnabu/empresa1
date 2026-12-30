@@ -39,7 +39,7 @@
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <div class="cabecera">
       <div class="contenedor cabecera__fila">
-        <a class="marca" href="${raiz}index.html">Mariotech</a>
+        <a class="marca" href="${raiz}index.html"><img src="${raiz}images/logo.svg" alt="Mariotech" width="174" height="30"></a>
         <nav aria-label="Principal">
           <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
           <ul class="menu" id="menu">${enlaces(MENU)}</ul>
