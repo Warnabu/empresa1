@@ -81,6 +81,8 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--luz); }
 .cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
 .marca { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; font-stretch: 115%; font-size: 1.2rem; text-decoration: none; }
 .marca::before { content: ""; width: .8rem; height: .8rem; border-radius: 50%; background: var(--luz); box-shadow: 0 0 0 4px var(--luz-suave); }
+/* En la cabecera va el logotipo, que ya tiene su símbolo: sobra el punto amarillo */
+.cabecera .marca::before { content: none; }
 .menu { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; max-width: none; }
 .menu a { display: block; padding: .5rem .7rem; text-decoration: none; border-radius: var(--radio); font-size: .98rem; }
 .menu a:hover { background: var(--fondo); }
