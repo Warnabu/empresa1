@@ -120,8 +120,8 @@ El menú enlaza las ocho páginas principales y el pie, las otras cuatro. Las p�
 | Tecnología | Papel en el proyecto |
 |---|---|
 | HTML | Contenido y estructura de cada página, con etiquetas semánticas |
-| CSS | Una hoja global con variables de color y componentes, y hojas específicas para portada, demo y equipo |
-| JavaScript | Cabecera y pie comunes, menú del móvil, demo de triaje y calculadora. Sin librerías |
+| CSS | Una hoja global con variables de color y componentes, y hojas específicas para algunas secciones |
+| JavaScript | Cabecera y pie comunes, menú del móvil, demo de triaje, calculadora, filtros del blog y validación del formulario. Sin librerías |
 | JSON | Alertas simuladas de la demo (`data/alertas.json`) |
 | Git y GitHub | Historial de cambios y trabajo en equipo |
 | GitHub Pages | Publicación de la web |
@@ -190,7 +190,7 @@ El CTO creó el repositorio, la navegación, los estilos base y un esqueleto de 
 
 **Proceso seguido.** Se partió del esqueleto común, con la cabecera, el menú, el pie y los scripts ya resueltos en `js/sitio.js`. Cada integrante sustituyó el contenido de sus páginas manteniendo las rutas relativas, un solo `<h1>` por página, texto alternativo en las imágenes y las comprobaciones automáticas. Antes de empezar se actualiza la rama con `git pull --rebase`, se hace un commit por cada parte terminada con un mensaje que explica qué cambia y se sube con `git push` sin usar `--force`. En cada subida, GitHub Actions ejecuta `scripts/comprobar.py` y `scripts/pruebas-modelo.js`; si algo falla, aparece una cruz roja en la pestaña Actions.
 
-**Resultado de la revisión final.** En la revisión local de mi parte, `scripts/comprobar.py` revisa las 20 páginas con 0 errores y las páginas de contacto, información legal y perfil están terminadas y probadas en escritorio y móvil. La revisión final de la web publicada (enlaces, imágenes, móvil y formulario de todas las secciones) se hará cuando el resto del equipo termine sus páginas y el CTO active GitHub Pages; los únicos avisos que quedan hoy son contenido en preparación de otros integrantes.
+**Resultado de la revisión final (30 de diciembre).** Con todas las secciones terminadas, se revisaron las páginas en cuatro anchos de pantalla (1280, 768, 390 y 320 px): no hay enlaces internos rotos, imágenes sin cargar, errores de JavaScript ni contenido que se salga de la pantalla. En el formulario se probaron el envío vacío, un correo no válido y un envío correcto; valida cada campo y no envía datos. También se probaron los filtros del blog. La revisión se hizo con pruebas automáticas en el navegador, preparadas con Claude por encargo de Daniel.
 <!-- JUAN: fin -->
 
 <!-- CARLOS: inicio -->
@@ -210,21 +210,25 @@ El CTO creó el repositorio, la navegación, los estilos base y un esqueleto de 
 | Con los umbrales iniciales, el modelo da por benigna una amenaza real: una regla de reenvío de correo | Se deja así y se explica en los resultados, porque muestra por qué hace falta supervisión humana |
 | Al cambiar el nombre provisional, la dirección de GitHub Pages cambió de `/empresa1/` a `/mariotech/` y la antigua dejó de servir | Se actualizaron las rutas absolutas de `404.html` y de `scripts/comprobar.py`, y se publicó de nuevo |
 | En el formulario de contacto, el botón «Limpiar» no vaciaba los campos porque el evento `reset` volvía a llamar a `formulario.reset()` después de `preventDefault()` | Se dejó que el navegador hiciera el reset nativo y el script solo limpia los errores y la confirmación |
-| La foto para la página personal de Mario no era cuadrada (1080 × 1440 px) y pesaba 184 KB | Se recortó a 640 × 640 px y se guardó como JPG de 57,3 KB, por debajo del límite de 400 KB | Uno de los retos ha sido transformar la idea inicial del proyecto en una propuesta de empresa, definiendo sus servicios, sus planes y un modelo de negocio coherente. Para solucionarlo, trabajé en la organización de los servicios, establecí tres planes de suscripción y elaboré una estimación de ingresos y costes para estudiar su viabilidad |
+| La foto para la página personal de Mario no era cuadrada (1080 × 1440 px) y pesaba 184 KB | Se recortó a 640 × 640 px y se guardó como JPG de 57,3 KB, por debajo del límite de 400 KB |
+| Uno de los retos ha sido transformar la idea inicial del proyecto en una propuesta de empresa, definiendo sus servicios, sus planes y un modelo de negocio coherente | Para solucionarlo, trabajé en la organización de los servicios, establecí tres planes de suscripción y elaboré una estimación de ingresos y costes para estudiar su viabilidad |
+| Al pegar un archivo generado con IA, se coló un resto de texto (`html` entre acentos graves) que se veía al principio de una página | Se quitó y `scripts/comprobar.py` ahora detecta ese tipo de restos |
 | El contorno que marca el foco del teclado no se distinguía sobre las secciones oscuras | En esas zonas se pinta en amarillo y separado del elemento |
 | La cabecera debía quedarse fija, pero `position: sticky` no hacía nada porque su contenedor medía lo mismo que ella | Se fija el `<header>` entero y se deja hueco con `scroll-padding-top` |
 
-_Cada integrante añade aquí los problemas que encuentre._
-
 ## 9. Conclusiones
 
-_Pendiente: valoración del producto, la colaboración, las decisiones técnicas y lo aprendido. La escribe todo el equipo al terminar._
+**Producto.** Mariotech lleva a la práctica la conclusión de nuestro primer trabajo: el aprendizaje automático es más útil como copiloto que como piloto automático. La demo lo muestra también cuando falla. Con los umbrales iniciales detecta 4 de las 5 amenazas simuladas y, en modo automatización, cierra la quinta. Con un umbral más prudente señala las cinco, a cambio de revisar una alerta más. Su límite principal es que los pesos están puestos a mano: para ser un producto real habría que entrenarlo con decisiones de analistas y evaluarlo con datos que no haya visto.
+
+**Colaboración.** Los seis integrantes han contribuido desde su propia cuenta. Repartir los archivos permitió trabajar a la vez, aunque el ritmo fue desigual: unas partes se terminaron el primer día y otras, el último. En otro proyecto fijaríamos fechas intermedias para cada uno.
+
+**Decisiones técnicas.** Tener el menú y el pie en un solo archivo facilitó añadir el logotipo y cambiar el nombre en toda la web. Las comprobaciones automáticas evitaron enlaces rotos, pero no lo detectan todo: un resto de texto pegado llegó a publicarse y hubo que ampliarlas. No usar librerías mantiene la web ligera, con menos de 1 MB.
+
+**Conocimientos adquiridos.** Cada integrante ha trabajado sobre todo lo relacionado con su rol, como recoge el apartado de aprendizajes: permisos y organización en GitHub, validación accesible de formularios, estructura en HTML, filtros con JavaScript, identidad visual y aplicación del aprendizaje automático a la ciberseguridad. Todos hemos usado IA como apoyo, y eso nos obliga a revisar y entender lo que entregamos.
 
 ## 10. Uso de inteligencia artificial
 
 El enunciado permite usar IA como apoyo. La arquitectura, el código y los textos de la parte del CTO se han elaborado con Claude (Anthropic), por encargo de Daniel García-Monedero. Los commits realizados así figuran con autoría de Daniel y con Claude como `committer`.
-
-_Cada integrante añade qué herramienta ha usado y para qué._
 
 **Juan Rodrigo Rivero Arroyo:** para mi parte usé DeepSeek como apoyo para redactar y revisar el código y los textos del formulario, la página legal y mi perfil. Comprobé el resultado en el navegador y en móvil antes de subirlo.
 
