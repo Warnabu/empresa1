@@ -133,8 +133,6 @@ La tipografía es Archivo, con licencia SIL OFL, incluida en `fonts/`.
 **Aprendizajes**
 
 <!-- APRENDIZAJES: cada integrante añade una línea con su nombre y lo que ha aprendido -->
-_Pendiente: una línea por integrante._
-
 **Daniel García-Monedero:** aprendí la diferencia entre poner una clave SSH en mi cuenta, que abre todos mis repositorios, y una *deploy key*, que solo abre uno. También que, si cada persona tiene sus propios archivos, todo el equipo puede trabajar a la vez sin pisarse.
 
 **Juan Rodrigo Rivero Arroyo:** aprendí a validar un formulario en el navegador, a mostrar errores accesibles junto a cada campo y a usar `textContent` en lugar de `innerHTML` para evitar XSS.
