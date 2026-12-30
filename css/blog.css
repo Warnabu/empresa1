@@ -94,6 +94,10 @@
     padding: 1.2rem;
   }
 
+.blog-articulo[hidden] {
+  display: none;
+}
+
   .blog-articulo h2 {
     font-size: 1.3rem;
   }
