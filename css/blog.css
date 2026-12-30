@@ -48,6 +48,10 @@
   gap: .75rem;
 }
 
+.blog-articulo[hidden] {
+  display: none;
+}
+
 .blog-articulo h2 {
   font-size: 1.45rem;
   margin-bottom: .25rem;
@@ -93,6 +97,7 @@
   .blog-articulo {
     padding: 1.2rem;
   }
+
   .blog-articulo h2 {
     font-size: 1.3rem;
   }
