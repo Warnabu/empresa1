@@ -21,6 +21,10 @@
 
 .dato__cifra { font-size: clamp(4rem, 11vw, 7.5rem); font-weight: 800; font-stretch: 115%; line-height: 1; letter-spacing: -.03em; color: var(--luz); margin-bottom: .15em; white-space: nowrap; }
 
+.captura { max-width: 56rem; margin: 2rem 0 1.5rem; }
+.captura img { width: 100%; border: 1px solid var(--linea); border-radius: var(--radio); }
+.captura figcaption { margin-top: .75rem; color: var(--tinta-suave); }
+
 @media (max-width: 48rem) {
   .heroe__fila, .autonomia { grid-template-columns: 1fr; }
 }
