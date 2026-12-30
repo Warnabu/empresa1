@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 40" width="232" height="40" role="img" aria-label="Mariotech">
+  <title>Mariotech</title>
+  <!-- Símbolo: tres alertas ordenadas. La amarilla, arriba, es la que hay que mirar. -->
+  <rect width="40" height="40" rx="8" fill="#17181c"/>
+  <rect x="8" y="9" width="24" height="6" rx="3" fill="#ffc53d"/>
+  <rect x="8" y="19" width="17" height="5" rx="2.5" fill="#8b8f99"/>
+  <rect x="8" y="28" width="11" height="5" rx="2.5" fill="#8b8f99"/>
+  <!-- Nombre dibujado con trazos, para que se vea igual sin depender de ninguna fuente -->
+  <g fill="none" stroke="#17181c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 30V12M52 18C52 10 63 10 63 18V30M63 18C63 10 74 10 74 18V30"/>
+    <circle cx="88" cy="21" r="9"/><path d="M97 12V30"/>
+    <path d="M105 30V12M105 20C105 14 109 12 113 12.5"/>
+    <path d="M120 13V30"/>
+    <circle cx="136" cy="21" r="9"/>
+    <path d="M153 6V24C153 29 155 30 159 30M153 12H159"/>
+    <path d="M166 21H184C184 15.5 180 12 175 12C170 12 166 16 166 21C166 26 170 30 175.5 30C179 30 181.5 29 183 27"/>
+    <path d="M206 14.5C204 12.8 202 12 199.5 12C194.5 12 190.5 16 190.5 21C190.5 26 194.5 30 199.5 30C202 30 204 29.2 206 27.5"/>
+    <path d="M214 4V30M214 19C214 10 229 10 229 19V30"/>
+  </g>
+  <circle cx="120" cy="5" r="3" fill="#ffc53d"/>
+</svg>
