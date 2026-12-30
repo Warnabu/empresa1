@@ -145,6 +145,8 @@ _Pendiente: una línea por integrante._
 
 **Javier Mesones Martín:** He aprendido a estructurar páginas web con HTML, aplicar estilos con CSS y utilizar JavaScript para añadir funcionalidades interactivas, como los filtros de un blog. También he aprendido a organizar los cambios y guardarlos mediante commits en GitHub.
 
+**Carlos Luis Lagartera Labrador:** venía de DAM y ya conocía buena parte de la técnica; aquí he aprendido a centrarme en un rol concreto dentro de un equipo, en mi caso la identidad visual y la experiencia de uso.
+
 ## 5. Decisiones técnicas
 
 - **Cabecera y pie en un solo archivo.** `js/sitio.js` los genera en todas las páginas, así un cambio en el menú se hace una vez. A cambio, el menú necesita JavaScript; sin él se ofrece un enlace al mapa del sitio.
@@ -194,7 +196,11 @@ El CTO creó el repositorio, la navegación, los estilos base y un esqueleto de 
 <!-- JUAN: fin -->
 
 <!-- CARLOS: inicio -->
-_Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de uso._
+**Identidad visual.** El logotipo son tres barras, como una cola de alertas ordenada: la de arriba, más larga y en amarillo, es la que hay que mirar; las grises pueden esperar. El mismo símbolo sirve de favicon, y el nombre está dibujado con trazos en `images/logo.svg` para que se vea igual en cualquier equipo. La imagen que aparece al compartir el enlace repite la idea y el lema.
+
+**Colores y tipografía.** La regla es que el amarillo significa «mira esto», por eso se usa poco. Sobre blanco casi no contrasta (1,6), así que no se usa para texto sobre fondo claro; sirve de fondo con letra oscura o como color sobre fondo oscuro (11,2). El texto normal tiene un contraste de 16,3 y el gris secundario, de 6,4, por encima del mínimo recomendado de 4,5. Se mantiene Archivo: ya se sirve desde el repositorio y se lee bien en el móvil.
+
+**Experiencia de uso.** La portada va del problema a la solución y termina en contacto, con accesos a la demo, el equipo y el blog. La captura es de la demo real y avisa de que las alertas son simuladas. La cabecera se queda fija al bajar, el foco de teclado se ve también sobre fondos oscuros y se revisaron las páginas en ancho de móvil, el contraste y el manejo del menú con teclado.
 <!-- CARLOS: fin -->
 
 ## 8. Problemas encontrados
@@ -207,6 +213,8 @@ _Pendiente (Carlos, UX/UI Lead): identidad visual y decisiones de experiencia de
 | Al cambiar el nombre provisional, la dirección de GitHub Pages cambió de `/empresa1/` a `/mariotech/` y la antigua dejó de servir | Se actualizaron las rutas absolutas de `404.html` y de `scripts/comprobar.py`, y se publicó de nuevo |
 | En el formulario de contacto, el botón «Limpiar» no vaciaba los campos porque el evento `reset` volvía a llamar a `formulario.reset()` después de `preventDefault()` | Se dejó que el navegador hiciera el reset nativo y el script solo limpia los errores y la confirmación |
 | La foto para la página personal de Mario no era cuadrada (1080 × 1440 px) y pesaba 184 KB | Se recortó a 640 × 640 px y se guardó como JPG de 57,3 KB, por debajo del límite de 400 KB | Uno de los retos ha sido transformar la idea inicial del proyecto en una propuesta de empresa, definiendo sus servicios, sus planes y un modelo de negocio coherente. Para solucionarlo, trabajé en la organización de los servicios, establecí tres planes de suscripción y elaboré una estimación de ingresos y costes para estudiar su viabilidad |
+| El contorno que marca el foco del teclado no se distinguía sobre las secciones oscuras | En esas zonas se pinta en amarillo y separado del elemento |
+| La cabecera debía quedarse fija, pero `position: sticky` no hacía nada porque su contenedor medía lo mismo que ella | Se fija el `<header>` entero y se deja hueco con `scroll-padding-top` |
 
 _Cada integrante añade aquí los problemas que encuentre._
 
@@ -227,6 +235,8 @@ _Cada integrante añade qué herramienta ha usado y para qué._
 **Pedro Núñez Mondelo:** utilicé ChatGPT como apoyo para aprender HTML, CSS y JavaScript, resolver dudas y comprender mejor la estructura, el diseño y la programación de las páginas web. Revisé el código y los resultados durante el desarrollo del proyecto.
 
 **Javier Mesones Martín:** he utilizado ChatGPT como apoyo para comprender HTML, CSS y JavaScript, preparar y revisar el contenido de las páginas del blog y socios, y resolver dudas durante el desarrollo.
+
+**Carlos Luis Lagartera Labrador:** he usado Claude (Anthropic) para escribir el código y los textos de mi parte, diseñar el logotipo y la imagen para redes, revisar la web y quitar el fondo de mi foto con Paint. La foto es real. Vi los cambios en vista previa y los subí yo desde la web de GitHub.
 
 ## Probar la web en local
 
