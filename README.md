@@ -143,6 +143,8 @@ _Pendiente: una línea por integrante._
 
 **Pedro Núñez Mondelo:** He aprendido cómo aplicar el aprendizaje automático al ámbito de la ciberseguridad y cómo utilizarlo para ayudar a priorizar alertas, manteniendo siempre la supervisión humana.
 
+**Javier Mesones Martín:** He aprendido a estructurar páginas web con HTML, aplicar estilos con CSS y utilizar JavaScript para añadir funcionalidades interactivas, como los filtros de un blog. También he aprendido a organizar los cambios y guardarlos mediante commits en GitHub.
+
 ## 5. Decisiones técnicas
 
 - **Cabecera y pie en un solo archivo.** `js/sitio.js` los genera en todas las páginas, así un cambio en el menú se hace una vez. A cambio, el menú necesita JavaScript; sin él se ofrece un enlace al mapa del sitio.
@@ -168,7 +170,15 @@ scripts/        Comprobaciones
 ## 6. Selección de socios
 
 <!-- JAVIER: inicio -->
-_Pendiente (Javier, CMO): empresas elegidas, relación con el proyecto y valor que aportan._
+
+**Selección de socios.** Para Mariotech hemos seleccionado cinco empresas de referencia dentro del ecosistema de la ciberseguridad: Sophos, S2 Grupo, Montimage, Wazuh y Elastic.
+
+Sophos destaca por sus soluciones de detección y respuesta ante amenazas. S2 Grupo aporta experiencia en ciberseguridad y ciberinteligencia. Montimage trabaja en monitorización de redes y detección de anomalías. Wazuh ofrece una plataforma abierta de monitorización de seguridad y Elastic desarrolla herramientas de búsqueda, análisis y detección de amenazas.
+
+Como referencia principal hemos elegido **Elastic**, porque sus herramientas de análisis, investigación y detección de alertas están especialmente relacionadas con la propuesta de Mariotech: ayudar a los analistas a gestionar mejor las alertas y priorizar las más importantes.
+
+Estas empresas son referencias del sector seleccionadas por su relación con el proyecto. No se afirma que exista colaboración comercial ni acuerdo oficial con ellas.
+
 <!-- JAVIER: fin -->
 
 ## 7. Descripción del trabajo realizado
@@ -215,6 +225,8 @@ _Cada integrante añade qué herramienta ha usado y para qué._
 **Mario Pedrosa Parra:** utilicé Claude para preparar el borrador de la página de producto, las preguntas frecuentes y mi presentación personal. Revisé y probé el resultado en el ordenador y en el móvil antes de subirlo.
 
 **Pedro Núñez Mondelo:** utilicé ChatGPT como apoyo para aprender HTML, CSS y JavaScript, resolver dudas y comprender mejor la estructura, el diseño y la programación de las páginas web. Revisé el código y los resultados durante el desarrollo del proyecto.
+
+**Javier Mesones Martín:** he utilizado ChatGPT como apoyo para comprender HTML, CSS y JavaScript, preparar y revisar el contenido de las páginas del blog y socios, y resolver dudas durante el desarrollo.
 
 ## Probar la web en local
 
